@@ -10,7 +10,7 @@
       "subtitle": "Wear your story with pride."
     },
     {
-      "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=75&w=1400",
+      "image": "images/banners/banner-1796182031675-2.jpg",
       "title": "Exquisite Luxury",
       "subtitle": "Discover curated elegance."
     }
@@ -30,20 +30,6 @@
         "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=75&w=600"
       ],
       "variants": []
-    },
-    {
-      "id": 1796181924843,
-      "title": "Eyes Braclet",
-      "category": "Bracelets",
-      "type": "General",
-      "gender": "Men",
-      "price": 550,
-      "desc": "",
-      "paymobLink": "",
-      "variants": [],
-      "images": [
-        "images/products/1796181924843/img-1-1796181924843.jpg"
-      ]
     }
   ]
 }
