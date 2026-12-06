@@ -254,7 +254,7 @@
     /* Dedicated Single Product Page View */
     #productPageView {
       display: none;
-      padding: clamp(28px, 5vw, 68px) 0 clamp(56px, 8vw, 96px);
+      padding: clamp(20px, 4vw, 56px) 0 clamp(56px, 8vw, 96px);
       min-height: 75vh;
     }
 
@@ -267,8 +267,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: clamp(20px, 3vw, 36px);
-      padding-bottom: 14px;
+      margin-bottom: clamp(16px, 2.5vw, 28px);
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -289,22 +289,110 @@
 
     .product-page-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: clamp(24px, 4.5vw, 60px);
       align-items: start;
     }
 
-    .product-page-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    /* Single Product Mobile Carousel + Thumbnails */
+    .pdp-gallery-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .product-page-gallery img {
+    .pdp-stage-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      object-fit: cover;
       background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .pdp-carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pdp-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pdp-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .pdp-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .pdp-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 4;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: rgba(20, 20, 20, 0.36);
+      backdrop-filter: blur(4px);
+    }
+
+    .pdp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .pdp-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+    }
+
+    .pdp-thumbs-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pdp-thumb-btn {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      background-color: var(--bg-secondary);
+      opacity: 0.72;
+      transition: all 0.22s ease;
+      padding: 0;
+    }
+
+    .pdp-thumb-btn.active {
+      border-color: var(--text-primary);
+      opacity: 1;
+    }
+
+    .pdp-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .product-page-details {
@@ -490,8 +578,15 @@
       padding-bottom: 2px;
     }
 
-    /* Men & Women Side-by-Side Cards */
+    /* Men & Women Split Section */
+    .gender-split-section {
+      position: relative;
+      width: 100%;
+      padding: clamp(32px, 4.5vw, 56px) 0;
+    }
+
     .gender-grid {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: clamp(10px, 2vw, 24px);
@@ -619,7 +714,7 @@
       border-color: var(--text-primary);
     }
 
-    /* Products Grid (Artsy Silver Editorial Grid) */
+    /* Products Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -640,7 +735,7 @@
       margin-bottom: 11px;
     }
 
-    /* Horizontal Swipe Gallery for First 2 Product Images */
+    /* Horizontal Swipe Gallery for First 2 Product Images on Card */
     .product-swipe-track {
       display: flex;
       width: 100%;
@@ -680,15 +775,18 @@
 
     .product-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       z-index: 3;
       background-color: rgba(250, 249, 247, 0.94);
       color: var(--text-primary);
-      font-size: 9px;
+      font-size: 7.5px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      padding: 4px 8px;
+      letter-spacing: 0.1em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.25;
       pointer-events: none;
     }
 
@@ -971,6 +1069,12 @@
       gap: 14px;
     }
 
+    .admin-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
     .field-input {
       width: 100%;
       padding: 10px 12px;
@@ -1012,6 +1116,9 @@
       .product-page-details {
         position: static;
       }
+      .admin-grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 768px) {
@@ -1038,6 +1145,63 @@
       .hero-subtitle {
         font-size: 11.5px;
       }
+
+      /* Half-viewport Women & Men split on Mobile with tiny center white divider line only */
+      .gender-split-section {
+        padding: 0;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+      }
+      .gender-split-section > .container {
+        padding: 0;
+        max-width: none;
+      }
+      .gender-split-section .section-header {
+        display: none;
+      }
+      .gender-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        width: 100%;
+        height: 50svh;
+        min-height: 280px;
+        max-height: 420px;
+      }
+      .gender-grid::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 12%;
+        bottom: 12%;
+        width: 1px;
+        background-color: rgba(255, 255, 255, 0.78);
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 4;
+      }
+      .gender-card {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+      .gender-card-title {
+        font-size: 20px;
+        margin-bottom: 7px;
+      }
+      .gender-card-cta {
+        font-size: 8.5px;
+        padding: 5px 10px;
+      }
+
+      .product-badge {
+        top: 6px;
+        left: 6px;
+        font-size: 7px;
+        padding: 2px 6px;
+        letter-spacing: 0.08em;
+      }
+
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -1046,7 +1210,8 @@
         display: none;
       }
       .admin-grid-2,
-      .admin-grid-3 {
+      .admin-grid-3,
+      .admin-grid-5 {
         grid-template-columns: 1fr;
       }
     }
@@ -1059,9 +1224,9 @@
     <div class="container header-inner">
       <div class="nav-left">
         <a href="#collection" class="nav-link" data-jump-feature="All">Shop All</a>
+        <a href="#genderEdits">Women &amp; Men</a>
         <a href="#newArrivalsSection" class="nav-link">New Arrivals</a>
         <a href="#bestSellerSection" class="nav-link">Best Seller</a>
-        <a href="#genderEdits" class="nav-link">Women &amp; Men</a>
       </div>
 
       <button type="button" class="mobile-menu-btn" aria-label="Open menu" id="openMobileMenuBtn">
@@ -1103,10 +1268,10 @@
           <button type="button" id="closeMobileMenuBtn" aria-label="Close menu" style="font-size:22px;">✕</button>
         </div>
         <div class="mobile-nav-links">
-          <a href="#collection" data-jump-feature="All">All Pieces</a>
+          <a href="#genderEdits">Women &amp; Men</a>
           <a href="#newArrivalsSection" data-jump-feature="New Arrivals">New Arrivals</a>
           <a href="#bestSellerSection" data-jump-feature="Best Seller">Best Seller</a>
-          <a href="#genderEdits">Women &amp; Men</a>
+          <a href="#collection" data-jump-feature="All">All Pieces</a>
         </div>
       </div>
       <div style="font-size:12px; color:var(--text-muted);">
@@ -1126,29 +1291,15 @@
             <p class="hero-eyebrow" id="heroEyebrow">Warda Studio</p>
             <h1 class="hero-title" id="heroTitle">Timeless Silver Adornments</h1>
             <p class="hero-subtitle" id="heroSubtitle">Refined pieces crafted for everyday elegance.</p>
-            <a href="#collection" class="btn-hero" id="heroCta">Explore Collection</a>
+            <a href="#genderEdits" class="btn-hero" id="heroCta">Explore Collection</a>
           </div>
         </div>
       </div>
       <div class="hero-controls" id="heroDots"></div>
     </section>
 
-    <!-- New Arrivals Section (Artsy Silver Editorial Grid) -->
-    <section class="section-block reveal-item" id="newArrivalsSection">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">Latest Releases</p>
-            <h2 class="section-title">New Arrivals</h2>
-          </div>
-          <a href="#collection" class="section-action-link" data-jump-feature="New Arrivals">View All</a>
-        </div>
-        <div class="products-grid" id="newArrivalsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Women & Men Side-by-Side Section -->
-    <section class="section-block reveal-item" id="genderEdits" style="padding-top: 8px;">
+    <!-- Women & Men Split Section (Immediately After Banner) -->
+    <section class="gender-split-section reveal-item" id="genderEdits">
       <div class="container">
         <div class="section-header">
           <div>
@@ -1179,7 +1330,21 @@
       </div>
     </section>
 
-    <!-- Best Seller Section (Artsy Silver Editorial Grid) -->
+    <!-- New Arrivals Section -->
+    <section class="section-block reveal-item" id="newArrivalsSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Latest Releases</p>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="#collection" class="section-action-link" data-jump-feature="New Arrivals">View All</a>
+        </div>
+        <div class="products-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Best Seller Section -->
     <section class="section-block reveal-item" id="bestSellerSection" style="padding-top: 8px;">
       <div class="container">
         <div class="section-header">
@@ -1208,7 +1373,6 @@
         </div>
 
         <div class="linked-filters-box reveal-item">
-          <!-- 1. Jewelry Category -->
           <div class="filter-group-row" id="jewelryCategoryBar">
             <span class="filter-group-label">Jewelry Category</span>
             <button type="button" class="filter-chip active" data-filter-type="category" data-val="All">All</button>
@@ -1217,7 +1381,6 @@
             <button type="button" class="filter-chip" data-filter-type="category" data-val="Rings">Rings</button>
           </div>
 
-          <!-- 2. Feature Section -->
           <div class="filter-group-row" id="featureSectionBar">
             <span class="filter-group-label">Feature Section</span>
             <button type="button" class="filter-chip active" data-filter-type="feature" data-val="All">All</button>
@@ -1226,7 +1389,6 @@
             <button type="button" class="filter-chip" data-filter-type="feature" data-val="Wedding Edit">Wedding Edit</button>
           </div>
 
-          <!-- 3. Target Gender -->
           <div class="filter-group-row" id="targetGenderBar">
             <span class="filter-group-label">Target Gender</span>
             <button type="button" class="filter-chip active" data-filter-type="gender" data-val="All">All</button>
@@ -1246,7 +1408,7 @@
     <div class="container" id="productPageContainer"></div>
   </main>
 
-  <!-- Admin Panel (Hidden by default; opened via 3 taps on WARDA logo or #admin) -->
+  <!-- Admin Panel -->
   <section id="adminPanel">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
@@ -1329,13 +1491,25 @@
             </label>
           </div>
 
-          <div class="admin-grid-2" style="margin-top:14px;">
-            <label class="field-label">Primary Image (Image 1)
-              <input type="file" id="newProdImg1" accept="image/*" class="field-input" />
-            </label>
-            <label class="field-label">Second Image for Swipe (Image 2)
-              <input type="file" id="newProdImg2" accept="image/*" class="field-input" />
-            </label>
+          <div style="margin-top:14px;">
+            <span class="field-label" style="margin-bottom:6px;">Product Images (Up to 5 Images)</span>
+            <div class="admin-grid-5">
+              <label class="field-label">Image 1
+                <input type="file" id="newProdImg1" accept="image/*" class="field-input" />
+              </label>
+              <label class="field-label">Image 2
+                <input type="file" id="newProdImg2" accept="image/*" class="field-input" />
+              </label>
+              <label class="field-label">Image 3
+                <input type="file" id="newProdImg3" accept="image/*" class="field-input" />
+              </label>
+              <label class="field-label">Image 4
+                <input type="file" id="newProdImg4" accept="image/*" class="field-input" />
+              </label>
+              <label class="field-label">Image 5
+                <input type="file" id="newProdImg5" accept="image/*" class="field-input" />
+              </label>
+            </div>
           </div>
 
           <label class="field-label" style="margin-top:14px;">Paymob Quick Link (Optional)
@@ -1367,10 +1541,10 @@
         <div>
           <div class="footer-heading">Navigation</div>
           <ul class="footer-links">
-            <li><a href="#collection" data-jump-feature="All">All Collection</a></li>
+            <li><a href="#genderEdits">Women &amp; Men</a></li>
             <li><a href="#newArrivalsSection">New Arrivals</a></li>
             <li><a href="#bestSellerSection">Best Seller</a></li>
-            <li><a href="#genderEdits">Women &amp; Men</a></li>
+            <li><a href="#collection" data-jump-feature="All">All Collection</a></li>
           </ul>
         </div>
         <div>
@@ -1427,6 +1601,7 @@
   <script>
     const WHATSAPP_NUMBER = '201017166917';
     const ADMIN_PASSCODE = '3307696';
+    const MAX_PRODUCT_IMAGES = 5;
 
     const DEFAULT_BANNERS = [
       {
@@ -1434,7 +1609,7 @@
         title: 'Sculpted Silver for Every Day',
         subtitle: 'Minimalist silhouettes crafted to layer effortlessly.',
         ctaText: 'Shop Collection',
-        ctaHref: '#collection',
+        ctaHref: '#genderEdits',
         image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1600&q=80'
       },
       {
@@ -1442,7 +1617,7 @@
         title: 'Modern Chain & Charm Edits',
         subtitle: 'Designed for subtle shine from day to night.',
         ctaText: 'Explore Now',
-        ctaHref: '#collection',
+        ctaHref: '#genderEdits',
         image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1600&q=80'
       }
     ];
@@ -1527,7 +1702,7 @@
       else if (/uni/i.test(rawGen)) targetGender = 'Unisex';
 
       const imgs = Array.isArray(p.images) && p.images.length
-        ? p.images
+        ? p.images.slice(0, MAX_PRODUCT_IMAGES)
         : [p.image || DEFAULT_PRODUCTS[idx % DEFAULT_PRODUCTS.length].images[0]];
 
       return {
@@ -1605,9 +1780,10 @@
       const pageEl = document.getElementById('productPageView');
       const container = document.getElementById('productPageContainer');
 
-      const galleryImgs = Array.isArray(prod.images) && prod.images.length
+      const galleryImgs = (Array.isArray(prod.images) && prod.images.length
         ? prod.images
-        : [DEFAULT_PRODUCTS[0].images[0]];
+        : [DEFAULT_PRODUCTS[0].images[0]]
+      ).slice(0, MAX_PRODUCT_IMAGES);
 
       const waText = encodeURIComponent(
         `Hello Warda, I would like to order: ${prod.title} (EGP ${Number(prod.price || 0).toLocaleString()})`
@@ -1620,13 +1796,49 @@
         </div>
 
         <div class="product-page-grid">
-          <div class="product-page-gallery">
-            ${galleryImgs
-              .map(
-                (imgUrl, idx) =>
-                  `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.title)} view ${idx + 1}" />`
-              )
-              .join('')}
+          <div class="pdp-gallery-wrap">
+            <div class="pdp-stage-box">
+              <div class="pdp-carousel-track" id="pdpCarouselTrack">
+                ${galleryImgs
+                  .map(
+                    (imgUrl, idx) => `
+                    <div class="pdp-carousel-slide">
+                      <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.title)} view ${idx + 1}" />
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              ${
+                galleryImgs.length > 1
+                  ? `<div class="pdp-dots" id="pdpDots">
+                      ${galleryImgs
+                        .map(
+                          (_, idx) =>
+                            `<button type="button" class="pdp-dot ${idx === 0 ? 'active' : ''}" data-pdp-slide="${idx}" aria-label="Image ${idx + 1}"></button>`
+                        )
+                        .join('')}
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            ${
+              galleryImgs.length > 1
+                ? `<div class="pdp-thumbs-row" id="pdpThumbsRow">
+                    ${galleryImgs
+                      .map(
+                        (imgUrl, idx) => `
+                        <button type="button" class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}" data-pdp-slide="${idx}" aria-label="Thumbnail ${idx + 1}">
+                          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.title)} thumb ${idx + 1}" />
+                        </button>
+                      `
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
           </div>
 
           <div class="product-page-details">
@@ -1659,6 +1871,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function goToPdpSlide(index) {
+      const track = document.getElementById('pdpCarouselTrack');
+      if (!track) return;
+      const slideW = track.clientWidth || 1;
+      track.scrollTo({ left: index * slideW, behavior: 'smooth' });
+      syncPdpGalleryActive(index);
+    }
+
+    function syncPdpGalleryActive(activeIndex) {
+      document.querySelectorAll('#pdpDots .pdp-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIndex);
+      });
+      document.querySelectorAll('#pdpThumbsRow .pdp-thumb-btn').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === activeIndex);
+      });
+    }
+
     function showStorefrontView(clearProductHash = true) {
       state.activeProductId = null;
       document.getElementById('productPageView').classList.remove('active');
@@ -1682,7 +1911,7 @@
             title: b.title || 'Timeless Silver Adornments',
             subtitle: b.subtitle || '',
             ctaText: b.ctaText || 'Explore Now',
-            ctaHref: b.ctaHref || '#collection',
+            ctaHref: b.ctaHref || '#genderEdits',
             image: b.image || b.src || DEFAULT_BANNERS[0].image
           }));
         } else if (Array.isArray(data.banners) && data.banners.length > 0) {
@@ -1754,7 +1983,7 @@
       document.getElementById('heroSubtitle').textContent = banner.subtitle || '';
       const ctaEl = document.getElementById('heroCta');
       ctaEl.textContent = banner.ctaText || 'Shop Now';
-      ctaEl.href = banner.ctaHref || '#collection';
+      ctaEl.href = banner.ctaHref || '#genderEdits';
 
       document.querySelectorAll('.hero-dot').forEach((dot, idx) => {
         dot.classList.toggle('active', idx === state.heroIndex);
@@ -2068,7 +2297,7 @@
       document.getElementById('mobileNavDrawer').classList.toggle('open', open);
     }
 
-    // Admin Access & GitHub Publishing (Add, Edit, Delete)
+    // Admin Access & GitHub Publishing (Add, Edit, Delete with up to 5 images)
     let logoTapCount = 0;
     let logoTapTimer = null;
 
@@ -2190,6 +2419,22 @@
       }).catch(() => {});
     }
 
+    function getAdminImageInputFiles() {
+      const files = [];
+      for (let i = 1; i <= MAX_PRODUCT_IMAGES; i++) {
+        const input = document.getElementById(`newProdImg${i}`);
+        files.push(input?.files?.[0] || null);
+      }
+      return files;
+    }
+
+    function clearAdminImageInputs() {
+      for (let i = 1; i <= MAX_PRODUCT_IMAGES; i++) {
+        const input = document.getElementById(`newProdImg${i}`);
+        if (input) input.value = '';
+      }
+    }
+
     function startEditProduct(productId) {
       const prod = state.products.find((p) => String(p.id) === String(productId));
       if (!prod) return;
@@ -2206,8 +2451,7 @@
       document.getElementById('newProdGender').value = prod.targetGender;
       document.getElementById('newProdPaymob').value = prod.paymobUrl || '';
       document.getElementById('newProdDesc').value = prod.description || '';
-      document.getElementById('newProdImg1').value = '';
-      document.getElementById('newProdImg2').value = '';
+      clearAdminImageInputs();
 
       document.getElementById('adminFormTitle').scrollIntoView({ behavior: 'smooth' });
     }
@@ -2222,8 +2466,7 @@
       document.getElementById('newProdPrice').value = '';
       document.getElementById('newProdPaymob').value = '';
       document.getElementById('newProdDesc').value = '';
-      document.getElementById('newProdImg1').value = '';
-      document.getElementById('newProdImg2').value = '';
+      clearAdminImageInputs();
     }
 
     async function saveOrUpdateProduct() {
@@ -2245,10 +2488,9 @@
       const targetGender = document.getElementById('newProdGender').value;
       const paymobUrl = document.getElementById('newProdPaymob').value.trim();
       const description = document.getElementById('newProdDesc').value.trim();
-      const file1 = document.getElementById('newProdImg1').files[0];
-      const file2 = document.getElementById('newProdImg2').files[0];
+      const chosenFiles = getAdminImageInputFiles();
 
-      if (!title || !price || (!file1 && !existingProd)) {
+      if (!title || !price || (!chosenFiles[0] && !existingProd)) {
         alert('Please enter product title, price, and at least Image 1.');
         return;
       }
@@ -2261,21 +2503,17 @@
         const stamp = Date.now();
         let finalImages = existingProd ? [...(existingProd.images || [])] : [];
 
-        if (file1) {
-          const safe1 = `${stamp}-1-${file1.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const path1 = `images/${safe1}`;
-          await ghPutFile(cfg, path1, await fileToBase64(file1), `Upload image 1 for ${title}`);
-          finalImages[0] = path1;
+        for (let i = 0; i < MAX_PRODUCT_IMAGES; i++) {
+          const f = chosenFiles[i];
+          if (f) {
+            const safeName = `${stamp}-${i + 1}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+            const imgPath = `images/${safeName}`;
+            await ghPutFile(cfg, imgPath, await fileToBase64(f), `Upload image ${i + 1} for ${title}`);
+            finalImages[i] = imgPath;
+          }
         }
 
-        if (file2) {
-          const safe2 = `${stamp}-2-${file2.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const path2 = `images/${safe2}`;
-          await ghPutFile(cfg, path2, await fileToBase64(file2), `Upload image 2 for ${title}`);
-          finalImages[1] = path2;
-        }
-
-        finalImages = finalImages.filter(Boolean);
+        finalImages = finalImages.filter(Boolean).slice(0, MAX_PRODUCT_IMAGES);
 
         const productRecord = {
           id: existingProd ? existingProd.id : `prod-${stamp}`,
@@ -2308,6 +2546,10 @@
         state.products = updatedProducts;
         resetProductForm();
         renderAllViews();
+
+        if (existingProd && String(state.activeProductId) === String(existingProd.id)) {
+          openProductPage(existingProd.id, false);
+        }
 
         alert(existingProd ? 'تم تعديل المنتج بنجاح' : 'تم الاضافة بنجاح');
       } catch (err) {
@@ -2371,7 +2613,7 @@
               <img src="${escapeHtml(p.images?.[0] || '')}" alt="" style="width:42px; height:50px; object-fit:cover;" />
               <div>
                 <div style="font-size:14px; font-weight:500;">${escapeHtml(p.title)}</div>
-                <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.jewelryCategory)} • ${escapeHtml(p.featureSection)} • ${escapeHtml(p.targetGender)} • EGP ${Number(p.price || 0).toLocaleString()}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.jewelryCategory)} • ${escapeHtml(p.featureSection)} • ${escapeHtml(p.targetGender)} • EGP ${Number(p.price || 0).toLocaleString()} • ${(p.images || []).length} imgs</div>
               </div>
             </div>
             <div style="display:flex; gap:8px;">
@@ -2402,6 +2644,12 @@
             closeSearchModal();
           }
           openProductPage(pid, true);
+          return;
+        }
+
+        const pdpSlideBtn = e.target.closest('[data-pdp-slide]');
+        if (pdpSlideBtn) {
+          goToPdpSlide(Number(pdpSlideBtn.getAttribute('data-pdp-slide') || 0));
           return;
         }
 
@@ -2470,8 +2718,17 @@
       document.addEventListener(
         'scroll',
         (e) => {
-          const track = e.target?.closest?.('[data-swipe-track]');
-          if (track) syncSwipeDots(track);
+          const cardTrack = e.target?.closest?.('[data-swipe-track]');
+          if (cardTrack) {
+            syncSwipeDots(cardTrack);
+            return;
+          }
+          const pdpTrack = e.target?.closest?.('#pdpCarouselTrack');
+          if (pdpTrack) {
+            const slideW = pdpTrack.clientWidth || 1;
+            const activeIdx = Math.round(pdpTrack.scrollLeft / slideW);
+            syncPdpGalleryActive(activeIdx);
+          }
         },
         true
       );
