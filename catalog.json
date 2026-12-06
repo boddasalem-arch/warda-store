@@ -29,6 +29,38 @@
       "images": [
         "images/products/1796183360738/img-1-1796183360738.jpg"
       ]
+    },
+    {
+      "id": 1796522824220,
+      "title": "Eyes Braclet",
+      "category": "Bracelets",
+      "type": "Best Seller",
+      "gender": "Men",
+      "price": 550,
+      "desc": "Unforgettable Gift: A meaningful keepsake for anniversaries, birthdays, couples, or close friends\n\nEffortless Styling: Looks great worn solo as a statement piece or stacked alongside watches and other bracelets",
+      "paymobLink": "",
+      "variants": [
+        {
+          "name": "stainless steel",
+          "price": 550,
+          "paymobLink": ""
+        },
+        {
+          "name": "platinum",
+          "price": 715,
+          "paymobLink": ""
+        },
+        {
+          "name": "silver 925",
+          "price": 2350,
+          "paymobLink": ""
+        }
+      ],
+      "images": [
+        "images/products/1796522824220/img-1-1796522824220.jpg",
+        "images/products/1796522824220/img-2-1796522827432.jpg",
+        "images/products/1796522824220/img-3-1796522832321.jpg"
+      ]
     }
   ]
 }
