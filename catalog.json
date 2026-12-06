@@ -18,16 +18,33 @@
   "products": [
     {
       "id": 1796183360738,
-      "title": "Eyes Braclet",
-      "category": "Bracelets",
-      "type": "General",
-      "gender": "Women",
-      "price": 550,
-      "desc": "",
+      "title": "Eyes Necklace",
+      "category": "Necklaces",
+      "type": "Best Seller",
+      "gender": "Unisex",
+      "price": 600,
+      "desc": "Meaningful Gift Choice: An unforgettable keepsake for anniversaries, birthdays, couples, or close friends\n\nVersatile Styling: Looks great worn solo as an everyday staple or layered with other chains for a modern stacked look",
       "paymobLink": "",
-      "variants": [],
+      "variants": [
+        {
+          "name": "stainless steel",
+          "price": 600,
+          "paymobLink": ""
+        },
+        {
+          "name": "platinum",
+          "price": 795,
+          "paymobLink": ""
+        },
+        {
+          "name": "silver 925",
+          "price": 2200,
+          "paymobLink": ""
+        }
+      ],
       "images": [
-        "images/products/1796183360738/img-1-1796183360738.jpg"
+        "images/products/1796183360738/img-1-1796523308099.jpg",
+        "images/products/1796183360738/img-2-1796523310484.jpg"
       ]
     },
     {
