@@ -417,6 +417,145 @@
       color: var(--text-secondary);
     }
 
+    /* Dedicated Checkout Page View — Smooth Pill-Rounded Inputs like Reference */
+    #checkoutPageView {
+      display: none;
+      padding: clamp(20px, 4vw, 48px) 0 clamp(56px, 8vw, 88px);
+      min-height: 75vh;
+    }
+
+    #checkoutPageView.active {
+      display: block;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: start;
+    }
+
+    .checkout-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: clamp(18px, 3vw, 28px);
+      margin-bottom: 18px;
+    }
+
+    .checkout-box-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .co-pill-input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--border-medium);
+      border-radius: 14px;
+      background-color: var(--bg-primary);
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-top: 6px;
+      transition: border-color 0.25s var(--transition-smooth), background-color 0.25s var(--transition-smooth), box-shadow 0.25s var(--transition-smooth);
+    }
+
+    .co-pill-input:focus {
+      outline: none;
+      border-color: var(--text-primary);
+      background-color: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.06);
+    }
+
+    .choice-option-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-medium);
+      border-radius: 14px;
+      background-color: var(--bg-primary);
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 0.25s var(--transition-smooth), background-color 0.25s var(--transition-smooth);
+    }
+
+    .choice-option-card.selected {
+      border-color: var(--text-primary);
+      background-color: var(--bg-secondary);
+    }
+
+    .policy-micro-note {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .order-confirm-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Tiny Bottom Strip: Suggested Pieces Only */
+    .bottom-tiny-strip {
+      padding: 14px 0 6px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .tiny-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .tiny-suggestions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tiny-suggest-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease;
+    }
+
+    .tiny-suggest-chip:hover {
+      border-color: var(--text-primary);
+    }
+
+    .tiny-suggest-chip img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
     /* Hero Section - Compact Editorial Banner */
     .hero-section {
       position: relative;
@@ -790,62 +929,29 @@
       pointer-events: none;
     }
 
-    .product-quick-actions {
+    /* Tiny Bag Icon Bottom-Right on Product Card (like artsysilver.co) */
+    .mini-bag-fab {
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 22px;
-      z-index: 3;
-      display: flex;
-      gap: 6px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: all 0.3s var(--transition-smooth);
-    }
-
-    .product-media-wrap:hover .product-quick-actions {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .quick-btn {
-      flex: 1;
-      padding: 8px 10px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      background-color: rgba(250, 249, 247, 0.95);
+      right: 8px;
+      bottom: 8px;
+      z-index: 4;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.92);
       color: var(--text-primary);
-      border: 1px solid var(--border-light);
-      transition: all 0.2s ease;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }
 
-    .quick-btn:hover {
+    .mini-bag-fab:hover {
       background-color: var(--text-primary);
       color: #FAF9F7;
-    }
-
-    .swipe-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      gap: 5px;
-      pointer-events: none;
-    }
-
-    .swipe-dot {
-      width: 12px;
-      height: 2px;
-      background-color: rgba(255, 255, 255, 0.45);
-      transition: all 0.25s ease;
-    }
-
-    .swipe-dot.active {
-      width: 20px;
-      background-color: #FFFFFF;
+      transform: scale(1.06);
     }
 
     .product-meta-top {
@@ -884,26 +990,12 @@
       color: var(--text-primary);
     }
 
-    .add-bag-inline {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-medium);
-      padding-bottom: 1px;
-    }
-
-    .add-bag-inline:hover {
-      color: var(--text-primary);
-      border-color: var(--text-primary);
-    }
-
     /* Footer */
     .site-footer {
       background-color: var(--bg-secondary);
       border-top: 1px solid var(--border-light);
-      padding: 52px 0 28px;
-      margin-top: 40px;
+      padding: 44px 0 28px;
+      margin-top: 24px;
     }
 
     .footer-grid {
@@ -941,6 +1033,11 @@
       gap: 8px;
       font-size: 13px;
       color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
     }
 
     .footer-bottom {
@@ -1019,6 +1116,7 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       font-weight: 500;
+      border-radius: 999px;
       transition: opacity 0.25s ease;
     }
 
@@ -1037,6 +1135,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
+      border-radius: 999px;
       transition: all 0.25s ease;
     }
 
@@ -1110,6 +1209,7 @@
         grid-template-columns: repeat(3, 1fr);
       }
       .product-page-grid,
+      .checkout-layout,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -1202,12 +1302,16 @@
         letter-spacing: 0.08em;
       }
 
+      .mini-bag-fab {
+        width: 24px;
+        height: 24px;
+        right: 6px;
+        bottom: 6px;
+      }
+
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
-      }
-      .product-quick-actions {
-        display: none;
       }
       .admin-grid-2,
       .admin-grid-3,
@@ -1401,11 +1505,24 @@
         <div class="products-grid" id="productsGrid"></div>
       </div>
     </section>
+
+    <!-- Very Small Bottom Strip: Suggested Pieces Only -->
+    <section class="bottom-tiny-strip">
+      <div class="container tiny-strip-inner">
+        <span style="color:var(--text-muted); text-transform:uppercase; letter-spacing:0.12em; font-size:10px;">Suggested Pieces</span>
+        <div class="tiny-suggestions-row" id="tinySuggestedList"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- Dedicated Single Product Page View -->
+  <!-- Dedicated Single Product Page View (Add to Bag Only) -->
   <main id="productPageView">
     <div class="container" id="productPageContainer"></div>
+  </main>
+
+  <!-- Dedicated Checkout & Confirmation Page View (Includes Buy Now) -->
+  <main id="checkoutPageView">
+    <div class="container" id="checkoutPageContainer"></div>
   </main>
 
   <!-- Admin Panel -->
@@ -1551,7 +1668,8 @@
           <div class="footer-heading">Client Care</div>
           <ul class="footer-links">
             <li><a href="https://wa.me/201017166917" target="_blank" rel="noopener">WhatsApp: +20 101 716 6917</a></li>
-            <li><a href="#collection">Instant Order &amp; Paymob Links</a></li>
+            <li><a href="#checkout" id="footerCheckoutLink">Checkout</a></li>
+            <li><a href="./policy.html" target="_blank" rel="noopener">Policy</a></li>
           </ul>
         </div>
       </div>
@@ -1562,7 +1680,7 @@
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
+  <!-- Cart Drawer (Includes Buy Now) -->
   <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
     <div class="cart-drawer-panel">
       <div>
@@ -1574,14 +1692,15 @@
       </div>
 
       <div style="border-top:1px solid var(--border-light); padding-top:16px; margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); margin-bottom:6px;">
+          <span>Shipping</span>
+          <span>EGP 90</span>
+        </div>
         <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:500; margin-bottom:14px;">
           <span>Subtotal</span>
           <span id="cartSubtotal">EGP 0</span>
         </div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button type="button" class="btn-primary" style="width:100%;" id="whatsappCheckoutBtn">Order on WhatsApp</button>
-          <button type="button" class="btn-outline" style="width:100%; display:none;" id="paymobDirectBtn">Pay with Paymob Link</button>
-        </div>
+        <button type="button" class="btn-primary" style="width:100%;" id="drawerBuyNowBtn">Buy Now</button>
       </div>
     </div>
   </div>
@@ -1602,6 +1721,8 @@
     const WHATSAPP_NUMBER = '201017166917';
     const ADMIN_PASSCODE = '3307696';
     const MAX_PRODUCT_IMAGES = 5;
+    const SHIPPING_FEE_EGP = 90;
+    const ABANDONED_WA_ENDPOINT = '/api/abandoned-checkout';
 
     const DEFAULT_BANNERS = [
       {
@@ -1736,11 +1857,15 @@
         gender: 'All'
       },
       activeProductId: null,
+      activeView: 'storefront',
+      checkoutItems: [],
+      lastCompletedOrder: null,
       heroIndex: 0,
       cart: loadSavedCart()
     };
 
     let revealObserver = null;
+    let abandonedTimer = null;
 
     function initRevealObserver() {
       if (revealObserver) revealObserver.disconnect();
@@ -1767,16 +1892,23 @@
       return match ? decodeURIComponent(match[1]) : null;
     }
 
+    function hideAllMainViews() {
+      document.getElementById('storefrontView').classList.add('hidden');
+      document.getElementById('productPageView').classList.remove('active');
+      document.getElementById('checkoutPageView').classList.remove('active');
+    }
+
     function openProductPage(productId, updateHash = true) {
       const prod = state.products.find((p) => String(p.id) === String(productId));
       if (!prod) return;
 
+      hideAllMainViews();
+      state.activeView = 'product';
       state.activeProductId = prod.id;
       if (updateHash) {
         window.location.hash = `#product/${encodeURIComponent(prod.id)}`;
       }
 
-      document.getElementById('storefrontView').classList.add('hidden');
       const pageEl = document.getElementById('productPageView');
       const container = document.getElementById('productPageContainer');
 
@@ -1784,10 +1916,6 @@
         ? prod.images
         : [DEFAULT_PRODUCTS[0].images[0]]
       ).slice(0, MAX_PRODUCT_IMAGES);
-
-      const waText = encodeURIComponent(
-        `Hello Warda, I would like to order: ${prod.title} (EGP ${Number(prod.price || 0).toLocaleString()})`
-      );
 
       container.innerHTML = `
         <div class="product-page-topbar">
@@ -1852,16 +1980,10 @@
               <span class="spec-pill">Gender: ${escapeHtml(prod.targetGender)}</span>
             </div>
 
-            <p style="font-size:14px; color:var(--text-secondary); line-height:1.65; margin-bottom:26px;">${escapeHtml(prod.description || 'Handcrafted piece from Warda.')}</p>
+            <p style="font-size:14px; color:var(--text-secondary); line-height:1.65; margin-bottom:24px;">${escapeHtml(prod.description || 'Handcrafted piece from Warda.')}</p>
 
-            <div style="display:flex; flex-direction:column; gap:10px; max-width:380px;">
-              <button type="button" class="btn-primary" style="width:100%; padding:13px 20px;" data-add-cart="${escapeHtml(prod.id)}">Add to Shopping Bag</button>
-              <a class="btn-outline" style="width:100%; padding:12px 20px;" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}">Order on WhatsApp</a>
-              ${
-                prod.paymobUrl
-                  ? `<a class="btn-outline" style="width:100%; padding:12px 20px;" target="_blank" rel="noopener" href="${escapeHtml(prod.paymobUrl)}">Pay via Paymob Link</a>`
-                  : ''
-              }
+            <div style="max-width:380px;">
+              <button type="button" class="btn-primary" style="width:100%; padding:13px 20px;" data-add-cart="${escapeHtml(prod.id)}">Add to Bag</button>
             </div>
           </div>
         </div>
@@ -1888,15 +2010,369 @@
       });
     }
 
-    function showStorefrontView(clearProductHash = true) {
+    function showStorefrontView(clearHash = true) {
       state.activeProductId = null;
-      document.getElementById('productPageView').classList.remove('active');
+      state.activeView = 'storefront';
+      hideAllMainViews();
       document.getElementById('storefrontView').classList.remove('hidden');
 
-      if (clearProductHash && (window.location.hash || '').startsWith('#product/')) {
+      if (clearHash && (window.location.hash || '').startsWith('#product/')) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       initRevealObserver();
+    }
+
+    // Dedicated Checkout Flow
+    function openCheckoutPage() {
+      toggleCartDrawer(false);
+      closeSearchModal();
+
+      state.checkoutItems = state.cart.length ? [...state.cart] : [];
+      if (!state.checkoutItems.length) {
+        const fallback = state.products[0];
+        if (fallback) {
+          state.checkoutItems = [
+            {
+              id: fallback.id,
+              title: fallback.title,
+              price: Number(fallback.price || 0),
+              image: fallback.images?.[0] || '',
+              paymobUrl: fallback.paymobUrl || '',
+              qty: 1
+            }
+          ];
+        }
+      }
+
+      state.lastCompletedOrder = null;
+      hideAllMainViews();
+      state.activeView = 'checkout';
+      document.getElementById('checkoutPageView').classList.add('active');
+      renderCheckoutFormView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCheckoutFormView() {
+      const container = document.getElementById('checkoutPageContainer');
+      if (!container) return;
+
+      const subtotal = state.checkoutItems.reduce(
+        (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
+        0
+      );
+      const totalWithShipping = subtotal + SHIPPING_FEE_EGP;
+
+      container.innerHTML = `
+        <div class="product-page-topbar">
+          <button type="button" class="back-store-btn" id="checkoutBackBtn">← Back to Store</button>
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--text-muted);">Checkout</span>
+        </div>
+
+        <div class="checkout-layout">
+          <div>
+            <form id="checkoutOrderForm">
+              <div class="checkout-box">
+                <h2 class="checkout-box-title">Delivery Details</h2>
+                <div class="admin-grid-2">
+                  <label class="field-label">Full Name *
+                    <input type="text" id="coFullName" class="co-pill-input" required placeholder="Full name" />
+                  </label>
+                  <label class="field-label">Phone Number *
+                    <input type="tel" id="coPhone" class="co-pill-input" required placeholder="010..." />
+                  </label>
+                </div>
+
+                <div class="admin-grid-2" style="margin-top:12px;">
+                  <label class="field-label">Country *
+                    <select id="coCountry" class="co-pill-input" required>
+                      <option value="Egypt" selected>Egypt</option>
+                      <option value="Saudi Arabia">Saudi Arabia</option>
+                      <option value="United Arab Emirates">United Arab Emirates</option>
+                      <option value="Kuwait">Kuwait</option>
+                      <option value="Qatar">Qatar</option>
+                      <option value="Other">Other International</option>
+                    </select>
+                  </label>
+                  <label class="field-label">Governorate / State *
+                    <input type="text" id="coGovernorate" class="co-pill-input" required placeholder="e.g. Alexandria / Cairo" />
+                  </label>
+                </div>
+
+                <div class="admin-grid-2" style="margin-top:12px;">
+                  <label class="field-label">City / Area *
+                    <input type="text" id="coCity" class="co-pill-input" required placeholder="e.g. Smouha / Maadi" />
+                  </label>
+                  <label class="field-label">Street &amp; Building *
+                    <input type="text" id="coStreet" class="co-pill-input" required placeholder="Street, building, floor, apt" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="checkout-box">
+                <h2 class="checkout-box-title">Payment Method</h2>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <label class="choice-option-card selected" id="payCodCard">
+                    <input type="radio" name="coPayment" value="cod" checked />
+                    <span>Cash on Delivery | الدفع عند الإستلام</span>
+                  </label>
+                  <label class="choice-option-card" id="payCardCard">
+                    <input type="radio" name="coPayment" value="card" />
+                    <span>Credit Card</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="checkout-box">
+                <h2 class="checkout-box-title">Billing Address</h2>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <label class="choice-option-card selected" id="billSameCard">
+                    <input type="radio" name="coBillingMode" value="same" checked />
+                    <span>Same as shipping address</span>
+                  </label>
+                  <label class="choice-option-card" id="billDiffCard">
+                    <input type="radio" name="coBillingMode" value="different" />
+                    <span>Use a different billing address</span>
+                  </label>
+                </div>
+
+                <div id="differentBillingFields" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-light);">
+                  <div class="admin-grid-2">
+                    <label class="field-label">Billing Country
+                      <input type="text" id="billCountry" class="co-pill-input" placeholder="Egypt" />
+                    </label>
+                    <label class="field-label">Billing Governorate
+                      <input type="text" id="billGovernorate" class="co-pill-input" placeholder="Governorate" />
+                    </label>
+                  </div>
+                  <div class="admin-grid-2" style="margin-top:12px;">
+                    <label class="field-label">Billing City
+                      <input type="text" id="billCity" class="co-pill-input" placeholder="City / Area" />
+                    </label>
+                    <label class="field-label">Billing Address
+                      <input type="text" id="billAddress" class="co-pill-input" placeholder="Street & building" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="policy-micro-note">
+                Delivery takes <strong>4 – 5 days inside Egypt</strong> and up to <strong>10 days outside Egypt</strong>.
+                Shipping cost is <strong>EGP 90</strong>. Exchange or return is available within 14 days in original unused condition (custom/photo-customized pieces are non-returnable unless defective).
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%; padding:14px 20px;" id="submitCheckoutOrderBtn">Buy Now</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="checkout-box" style="position:sticky; top:90px;">
+              <h2 class="checkout-box-title">Order Summary</h2>
+              <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;">
+                ${state.checkoutItems
+                  .map(
+                    (item) => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-light); padding-bottom:10px;">
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title)}" style="width:48px; height:58px; object-fit:cover; background:var(--bg-secondary); border-radius:10px;" />
+                        <div>
+                          <div style="font-family:var(--font-serif); font-size:17px;">${escapeHtml(item.title)}</div>
+                          <div style="font-size:11px; color:var(--text-muted);">Qty: ${Number(item.qty || 1)}</div>
+                        </div>
+                      </div>
+                      <span style="font-size:13px; font-weight:500;">EGP ${(Number(item.price || 0) * Number(item.qty || 1)).toLocaleString()}</span>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); margin-bottom:6px;">
+                <span>Subtotal</span>
+                <span>EGP ${subtotal.toLocaleString()}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); margin-bottom:10px;">
+                <span>Shipping</span>
+                <span>EGP ${SHIPPING_FEE_EGP}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:600; border-top:1px solid var(--border-medium); padding-top:10px;">
+                <span>Total</span>
+                <span>EGP ${totalWithShipping.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindCheckoutFormInteractions();
+    }
+
+    function buildAbandonedWhatsAppText(payload) {
+      const itemsText = (payload.items || [])
+        .map((i) => `${i.title} x${i.qty}`)
+        .join(', ');
+      return (
+        `Hi ${payload.fullName || 'there'} from WARDA ✨ We noticed you started your order for (${itemsText || 'your selected piece'}) ` +
+        `to ${payload.city || ''}, ${payload.governorate || ''} (${payload.country || 'Egypt'}) — Total EGP ${Number(payload.total || 0).toLocaleString()}. ` +
+        `Need any help completing it? Reply here or message us on WhatsApp.`
+      );
+    }
+
+    function notifyAbandonedCheckoutIfReady() {
+      if (state.lastCompletedOrder) return;
+      const fullName = (document.getElementById('coFullName')?.value || '').trim();
+      const phone = (document.getElementById('coPhone')?.value || '').trim();
+      const country = (document.getElementById('coCountry')?.value || 'Egypt').trim();
+      const governorate = (document.getElementById('coGovernorate')?.value || '').trim();
+      const city = (document.getElementById('coCity')?.value || '').trim();
+      const street = (document.getElementById('coStreet')?.value || '').trim();
+
+      if (!fullName || phone.length < 8 || (!governorate && !city && !street)) return;
+
+      const subtotal = state.checkoutItems.reduce(
+        (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
+        0
+      );
+      const total = subtotal + SHIPPING_FEE_EGP;
+
+      const payload = {
+        fullName,
+        phone,
+        country,
+        governorate,
+        city,
+        street,
+        items: state.checkoutItems.map((i) => ({ title: i.title, qty: i.qty, price: i.price })),
+        total
+      };
+
+      const sig = JSON.stringify({ fullName, phone, country, governorate, city, street, total });
+      if (sessionStorage.getItem('warda_abandoned_sent_sig') === sig) return;
+
+      clearTimeout(abandonedTimer);
+      abandonedTimer = setTimeout(async () => {
+        if (state.lastCompletedOrder) return;
+        sessionStorage.setItem('warda_abandoned_sent_sig', sig);
+
+        try {
+          await fetch(ABANDONED_WA_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...payload,
+              message: buildAbandonedWhatsAppText(payload)
+            })
+          });
+        } catch (_) {
+          // Handled via Vercel endpoint when deployed
+        }
+      }, 1500);
+    }
+
+    function bindCheckoutFormInteractions() {
+      const form = document.getElementById('checkoutOrderForm');
+      if (!form) return;
+
+      form.addEventListener('input', notifyAbandonedCheckoutIfReady);
+      form.addEventListener('change', (e) => {
+        notifyAbandonedCheckoutIfReady();
+
+        if (e.target.name === 'coPayment') {
+          document.getElementById('payCodCard')?.classList.toggle('selected', e.target.value === 'cod');
+          document.getElementById('payCardCard')?.classList.toggle('selected', e.target.value === 'card');
+        }
+
+        if (e.target.name === 'coBillingMode') {
+          const isDiff = e.target.value === 'different';
+          document.getElementById('billSameCard')?.classList.toggle('selected', !isDiff);
+          document.getElementById('billDiffCard')?.classList.toggle('selected', isDiff);
+          const diffBox = document.getElementById('differentBillingFields');
+          if (diffBox) diffBox.style.display = isDiff ? 'block' : 'none';
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearTimeout(abandonedTimer);
+
+        const fullName = document.getElementById('coFullName').value.trim();
+        const phone = document.getElementById('coPhone').value.trim();
+        const country = document.getElementById('coCountry').value;
+        const governorate = document.getElementById('coGovernorate').value.trim();
+        const city = document.getElementById('coCity').value.trim();
+        const street = document.getElementById('coStreet').value.trim();
+        const paymentMethod = form.querySelector('input[name="coPayment"]:checked')?.value || 'cod';
+        const billingMode = form.querySelector('input[name="coBillingMode"]:checked')?.value || 'same';
+
+        const billingAddressText =
+          billingMode === 'different'
+            ? `${document.getElementById('billAddress')?.value.trim() || ''}, ${document.getElementById('billCity')?.value.trim() || ''}, ${document.getElementById('billGovernorate')?.value.trim() || ''}, ${document.getElementById('billCountry')?.value.trim() || ''}`
+            : 'Same as shipping address';
+
+        const subtotal = state.checkoutItems.reduce(
+          (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
+          0
+        );
+        const total = subtotal + SHIPPING_FEE_EGP;
+        const orderCode = `WRD-${String(Date.now()).slice(-6)}`;
+
+        const completedOrder = {
+          orderCode,
+          fullName,
+          phone,
+          shippingAddress: `${street}, ${city}, ${governorate}, ${country}`,
+          paymentLabel: paymentMethod === 'card' ? 'Credit Card' : 'Cash on Delivery | الدفع عند الإستلام',
+          billingAddressText,
+          items: [...state.checkoutItems],
+          subtotal,
+          shipping: SHIPPING_FEE_EGP,
+          total,
+          paymobUrl: state.checkoutItems.find((i) => i.paymobUrl)?.paymobUrl || ''
+        };
+
+        state.lastCompletedOrder = completedOrder;
+        state.cart = [];
+        saveCart();
+        renderOrderConfirmationView(completedOrder);
+      });
+    }
+
+    function renderOrderConfirmationView(order) {
+      const container = document.getElementById('checkoutPageContainer');
+      if (!container) return;
+
+      const waSummary = encodeURIComponent(
+        `New Order ${order.orderCode}\nName: ${order.fullName}\nPhone: ${order.phone}\nAddress: ${order.shippingAddress}\nPayment: ${order.paymentLabel}\nBilling: ${order.billingAddressText}\nTotal: EGP ${order.total.toLocaleString()}`
+      );
+
+      container.innerHTML = `
+        <div class="order-confirm-box">
+          <p class="section-eyebrow" style="color:var(--accent-soft);">Order Confirmed</p>
+          <h1 class="font-serif" style="font-size:32px; font-weight:400; margin-bottom:6px;">Thank You, ${escapeHtml(order.fullName)}</h1>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:18px;">
+            Order Reference: <strong>${escapeHtml(order.orderCode)}</strong>. Our team will follow up shortly to confirm delivery.
+          </p>
+
+          <div style="border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); padding:14px 0; margin-bottom:18px; font-size:13px; display:flex; flex-direction:column; gap:6px;">
+            <div><strong>Phone:</strong> ${escapeHtml(order.phone)}</div>
+            <div><strong>Delivery Address:</strong> ${escapeHtml(order.shippingAddress)}</div>
+            <div><strong>Payment:</strong> ${escapeHtml(order.paymentLabel)}</div>
+            <div><strong>Billing Address:</strong> ${escapeHtml(order.billingAddressText)}</div>
+            <div><strong>Total (incl. EGP ${order.shipping} shipping):</strong> EGP ${order.total.toLocaleString()}</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a class="btn-primary" style="width:100%; padding:12px 18px;" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waSummary}">Follow Up on WhatsApp</a>
+            ${
+              order.paymobUrl
+                ? `<a class="btn-outline" style="width:100%; padding:11px 18px;" target="_blank" rel="noopener" href="${escapeHtml(order.paymobUrl)}">Complete Card Payment (Paymob)</a>`
+                : ''
+            }
+            <button type="button" class="btn-outline" style="width:100%; padding:11px 18px;" id="confirmBackStoreBtn">Continue Shopping</button>
+          </div>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function loadCatalogFromRepo() {
@@ -1937,8 +2413,25 @@
       renderSpotlightSections();
       syncFilterChipStates();
       renderAutoSortedProducts();
+      renderTinyBottomSuggestions();
       renderAdminProductList();
       initRevealObserver();
+    }
+
+    function renderTinyBottomSuggestions() {
+      const box = document.getElementById('tinySuggestedList');
+      if (!box) return;
+      const picks = state.products.slice(0, 3);
+      box.innerHTML = picks
+        .map(
+          (p) => `
+          <button type="button" class="tiny-suggest-chip" data-open-product="${escapeHtml(p.id)}">
+            <img src="${escapeHtml(p.images?.[0] || '')}" alt="${escapeHtml(p.title)}" />
+            <span>${escapeHtml(p.title)}</span>
+          </button>
+        `
+        )
+        .join('');
     }
 
     function renderHero() {
@@ -2012,10 +2505,13 @@
                 .join('')}
             </div>
 
-            <div class="product-quick-actions">
-              <button type="button" class="quick-btn" data-open-product="${safeId}">View Page</button>
-              <button type="button" class="quick-btn" data-add-cart="${safeId}">+ Bag</button>
-            </div>
+            <button type="button" class="mini-bag-fab" aria-label="Add ${escapeHtml(product.title)} to bag" data-add-cart="${safeId}">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
 
             ${
               hasSecond
@@ -2036,7 +2532,6 @@
 
           <div class="product-price-row">
             <span class="product-price">EGP ${Number(product.price || 0).toLocaleString()}</span>
-            <button type="button" class="add-bag-inline" data-add-cart="${safeId}">Add to Bag</button>
           </div>
         </article>
       `;
@@ -2155,7 +2650,7 @@
       if (badge) badge.textContent = totalQty;
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, openDrawer = true) {
       const prod = state.products.find((p) => String(p.id) === String(productId));
       if (!prod) return;
       const existing = state.cart.find((item) => String(item.id) === String(prod.id));
@@ -2172,7 +2667,7 @@
         });
       }
       saveCart();
-      toggleCartDrawer(true);
+      if (openDrawer) toggleCartDrawer(true);
     }
 
     function changeCartQty(index, delta) {
@@ -2193,12 +2688,10 @@
     function renderCartDrawer() {
       const container = document.getElementById('cartItemsContainer');
       const subtotalEl = document.getElementById('cartSubtotal');
-      const paymobBtn = document.getElementById('paymobDirectBtn');
 
       if (!state.cart.length) {
         container.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Your bag is currently empty.</p>`;
         subtotalEl.textContent = 'EGP 0';
-        if (paymobBtn) paymobBtn.style.display = 'none';
         return;
       }
 
@@ -2225,27 +2718,6 @@
         .join('');
 
       subtotalEl.textContent = `EGP ${subtotal.toLocaleString()}`;
-
-      const firstPaymob = state.cart.find((i) => i.paymobUrl)?.paymobUrl;
-      if (paymobBtn) {
-        if (firstPaymob) {
-          paymobBtn.style.display = 'inline-flex';
-          paymobBtn.dataset.paymobUrl = firstPaymob;
-        } else {
-          paymobBtn.style.display = 'none';
-          paymobBtn.dataset.paymobUrl = '';
-        }
-      }
-    }
-
-    function checkoutViaWhatsApp() {
-      if (!state.cart.length) return;
-      const lines = state.cart.map(
-        (item) => `• ${item.title} (x${item.qty}) — EGP ${(Number(item.price || 0) * Number(item.qty || 1)).toLocaleString()}`
-      );
-      const total = state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      const msg = `Hello Warda, I would like to order:\n${lines.join('\n')}\nTotal: EGP ${total.toLocaleString()}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
 
     // Search Modal
@@ -2657,7 +3129,7 @@
         if (addCartEl) {
           e.preventDefault();
           e.stopPropagation();
-          addToCart(addCartEl.getAttribute('data-add-cart'));
+          addToCart(addCartEl.getAttribute('data-add-cart'), true);
           return;
         }
 
@@ -2710,7 +3182,7 @@
           return;
         }
 
-        if (e.target.closest('#backToStoreBtn')) {
+        if (e.target.closest('#backToStoreBtn') || e.target.closest('#checkoutBackBtn') || e.target.closest('#confirmBackStoreBtn')) {
           showStorefrontView(true);
         }
       });
@@ -2734,6 +3206,11 @@
       );
 
       document.getElementById('resetFiltersBtn')?.addEventListener('click', resetLinkedFilters);
+      document.getElementById('drawerBuyNowBtn')?.addEventListener('click', () => openCheckoutPage());
+      document.getElementById('footerCheckoutLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCheckoutPage();
+      });
 
       document.getElementById('brandLogoBtn')?.addEventListener('click', (e) => {
         logoTapCount += 1;
@@ -2749,7 +3226,7 @@
           return;
         }
 
-        if (state.activeProductId) {
+        if (state.activeView !== 'storefront') {
           e.preventDefault();
           showStorefrontView(true);
         }
@@ -2773,11 +3250,6 @@
       document.getElementById('cartDrawerBackdrop')?.addEventListener('click', (e) => {
         if (e.target === e.currentTarget) toggleCartDrawer(false);
       });
-      document.getElementById('whatsappCheckoutBtn')?.addEventListener('click', checkoutViaWhatsApp);
-      document.getElementById('paymobDirectBtn')?.addEventListener('click', (e) => {
-        const url = e.currentTarget.dataset.paymobUrl;
-        if (url) window.open(url, '_blank', 'noopener');
-      });
 
       document.getElementById('closeAdminBtn')?.addEventListener('click', closeAdminPanel);
       document.getElementById('unlockAdminBtn')?.addEventListener('click', unlockAdmin);
@@ -2793,7 +3265,7 @@
         const pid = getProductRouteIdFromHash();
         if (pid) {
           openProductPage(pid, false);
-        } else if (state.activeProductId) {
+        } else if (state.activeView === 'product') {
           showStorefrontView(false);
         }
       });
