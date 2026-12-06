@@ -93,6 +93,21 @@
         "images/products/1796524634969/img-1-1796524708446.jpg",
         "images/products/1796524634969/img-2-1796524711673.jpg"
       ]
+    },
+    {
+      "id": 1796524967893,
+      "title": "Leopard Print Snake Chain",
+      "category": "Necklaces",
+      "type": "New Arrivals",
+      "gender": "Men",
+      "price": 857,
+      "desc": "Modern Snake Design: Features a smooth, flexible snake chain profile that sits comfortably against the skin",
+      "paymobLink": "",
+      "variants": [],
+      "images": [
+        "images/products/1796524967893/img-1-1796524967894.jpg",
+        "images/products/1796524967893/img-2-1796524970433.jpg"
+      ]
     }
   ]
 }
