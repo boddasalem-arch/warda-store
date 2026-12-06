@@ -94,18 +94,6 @@
       transform: translateY(0);
     }
 
-    /* Announcement Bar */
-    .announcement-bar {
-      background-color: var(--accent);
-      color: #FAF9F7;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-      text-align: center;
-      font-weight: 400;
-    }
-
     /* Header / Navigation */
     .site-header {
       position: sticky;
@@ -257,6 +245,72 @@
       font-weight: 400;
       border-bottom: 1px solid var(--border-light);
       padding-bottom: 10px;
+    }
+
+    /* Storefront View Container */
+    #storefrontView.hidden {
+      display: none;
+    }
+
+    /* Dedicated Single Product Page View */
+    #productPageView {
+      display: none;
+      padding: clamp(28px, 5vw, 68px) 0 clamp(56px, 8vw, 96px);
+      min-height: 75vh;
+    }
+
+    #productPageView.active {
+      display: block;
+    }
+
+    .product-page-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(20px, 3vw, 36px);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .back-store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      padding: 6px 0;
+    }
+
+    .back-store-btn:hover {
+      opacity: 0.65;
+    }
+
+    .product-page-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4.5vw, 60px);
+      align-items: start;
+    }
+
+    .product-page-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .product-page-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+    }
+
+    .product-page-details {
+      position: sticky;
+      top: 90px;
     }
 
     /* Hero Section - Compact Editorial Banner */
@@ -411,21 +465,7 @@
       color: var(--text-primary);
     }
 
-    .section-link {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border-medium);
-      padding-bottom: 3px;
-      transition: opacity 0.25s ease;
-    }
-
-    .section-link:hover {
-      opacity: 0.65;
-    }
-
-    /* Men & Women Side-by-Side Cards (Artsy Silver Inspired) */
+    /* Men & Women Side-by-Side Cards */
     .gender-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -546,7 +586,6 @@
       display: flex;
       flex-direction: column;
       background-color: transparent;
-      group: true;
     }
 
     .product-media-wrap {
@@ -580,6 +619,7 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
       position: relative;
+      cursor: pointer;
     }
 
     .product-slide img {
@@ -716,76 +756,6 @@
       border-color: var(--text-primary);
     }
 
-    /* Custom Bracelet Builder Section */
-    .custom-studio {
-      background-color: var(--bg-secondary);
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .custom-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: clamp(24px, 4vw, 56px);
-      align-items: center;
-    }
-
-    .custom-preview-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .bracelet-chain-visual {
-      width: 100%;
-      min-height: 150px;
-      border: 1px dashed var(--border-medium);
-      background-color: var(--bg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 20px;
-    }
-
-    .charm-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background-color: var(--accent);
-      color: #FAF9F7;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .charm-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 20px;
-    }
-
-    .charm-select-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--border-medium);
-      background-color: var(--bg-card);
-      font-size: 12px;
-      transition: all 0.2s ease;
-    }
-
-    .charm-select-btn:hover {
-      border-color: var(--text-primary);
-      background-color: var(--text-primary);
-      color: #FAF9F7;
-    }
-
     /* Footer */
     .site-footer {
       background-color: var(--bg-secondary);
@@ -863,7 +833,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 780px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
       background-color: var(--bg-primary);
@@ -974,9 +944,12 @@
       .products-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-      .custom-layout,
+      .product-page-grid,
       .footer-grid {
         grid-template-columns: 1fr;
+      }
+      .product-page-details {
+        position: static;
       }
     }
 
@@ -1019,21 +992,16 @@
 </head>
 <body>
 
-  <div class="announcement-bar">
-    Handcrafted Sterling Silver &amp; Fine Accessories — Order via WhatsApp or Direct Checkout
-  </div>
-
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="nav-left">
-        <a href="#collection" class="nav-link" onclick="filterByCategory('All')">Shop All</a>
-        <a href="#genderEdits" class="nav-link">Women</a>
-        <a href="#genderEdits" class="nav-link">Men</a>
-        <a href="#customBracelet" class="nav-link">Custom</a>
+        <a href="#collection" class="nav-link" data-filter-cat="All">Shop All</a>
+        <a href="#genderEdits" class="nav-link" data-filter-cat="Women">Women</a>
+        <a href="#genderEdits" class="nav-link" data-filter-cat="Men">Men</a>
       </div>
 
-      <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="toggleMobileMenu(true)">
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" id="openMobileMenuBtn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <line x1="3" y1="7" x2="21" y2="7"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1041,17 +1009,17 @@
         </svg>
       </button>
 
-      <a href="#" class="brand-logo" id="brandLogoBtn" onclick="handleLogoTap(event)">WARDA</a>
+      <a href="#" class="brand-logo" id="brandLogoBtn">WARDA</a>
 
       <div class="header-right">
-        <button type="button" class="icon-btn" aria-label="Search products" onclick="openSearchModal()">
+        <button type="button" class="icon-btn" aria-label="Search products" id="openSearchBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" aria-label="Shopping bag" onclick="toggleCartDrawer(true)">
+        <button type="button" class="icon-btn" aria-label="Shopping bag" id="openCartBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -1064,18 +1032,17 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer" onclick="if(event.target === this) toggleMobileMenu(false)">
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div class="mobile-nav-panel">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span class="brand-logo" style="padding:0; font-size:24px;">WARDA</span>
-          <button type="button" onclick="toggleMobileMenu(false)" aria-label="Close menu" style="font-size:22px;">✕</button>
+          <button type="button" id="closeMobileMenuBtn" aria-label="Close menu" style="font-size:22px;">✕</button>
         </div>
         <div class="mobile-nav-links">
-          <a href="#collection" onclick="toggleMobileMenu(false); filterByCategory('All')">All Pieces</a>
-          <a href="#genderEdits" onclick="toggleMobileMenu(false); filterByCategory('Women')">Women Edit</a>
-          <a href="#genderEdits" onclick="toggleMobileMenu(false); filterByCategory('Men')">Men Edit</a>
-          <a href="#customBracelet" onclick="toggleMobileMenu(false)">Custom Bracelet</a>
+          <a href="#collection" data-filter-cat="All">All Pieces</a>
+          <a href="#genderEdits" data-filter-cat="Women">Women Edit</a>
+          <a href="#genderEdits" data-filter-cat="Men">Men Edit</a>
         </div>
       </div>
       <div style="font-size:12px; color:var(--text-muted);">
@@ -1084,122 +1051,85 @@
     </div>
   </div>
 
-  <!-- Hero Section (First Visible Block Only) -->
-  <section class="hero-section" id="heroSection">
-    <div class="hero-slides" id="heroSlides"></div>
-    <div class="hero-overlay">
+  <!-- Main Storefront View -->
+  <div id="storefrontView">
+    <!-- Hero Section (First Visible Block Only) -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-overlay">
+        <div class="container">
+          <div class="hero-content" id="heroContent">
+            <p class="hero-eyebrow" id="heroEyebrow">Warda Studio</p>
+            <h1 class="hero-title" id="heroTitle">Timeless Silver Adornments</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Refined pieces crafted for everyday elegance.</p>
+            <a href="#collection" class="btn-hero" id="heroCta">Explore Collection</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls" id="heroDots"></div>
+    </section>
+
+    <!-- Women & Men Side-by-Side Section -->
+    <section class="section-block reveal-item" id="genderEdits">
       <div class="container">
-        <div class="hero-content" id="heroContent">
-          <p class="hero-eyebrow" id="heroEyebrow">Warda Studio</p>
-          <h1 class="hero-title" id="heroTitle">Timeless Silver Adornments</h1>
-          <p class="hero-subtitle" id="heroSubtitle">Refined pieces crafted for everyday elegance.</p>
-          <a href="#collection" class="btn-hero" id="heroCta">Explore Collection</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-controls" id="heroDots"></div>
-  </section>
-
-  <!-- Women & Men Side-by-Side Section -->
-  <section class="section-block reveal-item" id="genderEdits">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <p class="section-eyebrow">Curated Edits</p>
-          <h2 class="section-title">Shop by Edit</h2>
-        </div>
-      </div>
-
-      <div class="gender-grid">
-        <a href="#collection" class="gender-card" onclick="filterByCategory('Women')">
-          <img src="women.jpg" alt="Women Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80'" />
-          <div class="gender-card-overlay">
-            <span class="gender-card-tag">Fine Edit</span>
-            <h3 class="gender-card-title">Women</h3>
-            <span class="gender-card-cta">Explore Now</span>
-          </div>
-        </a>
-
-        <a href="#collection" class="gender-card" onclick="filterByCategory('Men')">
-          <img src="men.jpg" alt="Men Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1617038220319-276d3f16b432?auto=format&fit=crop&w=900&q=80'" />
-          <div class="gender-card-overlay">
-            <span class="gender-card-tag">Bold Edit</span>
-            <h3 class="gender-card-title">Men</h3>
-            <span class="gender-card-cta">Explore Now</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Catalog / Products Grid -->
-  <section class="section-block" id="collection" style="padding-top: 12px;">
-    <div class="container">
-      <div class="section-header reveal-item">
-        <div>
-          <p class="section-eyebrow">The Archive</p>
-          <h2 class="section-title" id="collectionHeading">Featured Pieces</h2>
-        </div>
-        <span id="productsCountLabel" style="font-size:12px; color:var(--text-muted);"></span>
-      </div>
-
-      <div class="filter-bar reveal-item" id="categoryFilters">
-        <button type="button" class="filter-chip active" data-cat="All" onclick="filterByCategory('All')">All</button>
-        <button type="button" class="filter-chip" data-cat="Women" onclick="filterByCategory('Women')">Women</button>
-        <button type="button" class="filter-chip" data-cat="Men" onclick="filterByCategory('Men')">Men</button>
-        <button type="button" class="filter-chip" data-cat="Bracelets" onclick="filterByCategory('Bracelets')">Bracelets</button>
-        <button type="button" class="filter-chip" data-cat="Necklaces" onclick="filterByCategory('Necklaces')">Necklaces</button>
-        <button type="button" class="filter-chip" data-cat="Rings" onclick="filterByCategory('Rings')">Rings</button>
-      </div>
-
-      <div class="products-grid" id="productsGrid"></div>
-    </div>
-  </section>
-
-  <!-- Custom Bracelet Builder -->
-  <section class="section-block custom-studio reveal-item" id="customBracelet">
-    <div class="container">
-      <div class="custom-layout">
-        <div>
-          <p class="section-eyebrow">Bespoke Piece</p>
-          <h2 class="section-title" style="margin-bottom:10px;">Design Your Bracelet</h2>
-          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
-            Choose charms and chain finish to compose a personalized piece, then add it directly to your bag or send via WhatsApp.
-          </p>
-
-          <label class="field-label">Chain Finish</label>
-          <select id="customChainFinish" class="field-input" style="max-width:280px; margin-bottom:14px;" onchange="renderCustomBraceletPreview()">
-            <option value="925 Sterling Silver — EGP 750">925 Sterling Silver (EGP 750)</option>
-            <option value="18K Gold Plated Silver — EGP 890">18K Gold Plated Silver (EGP 890)</option>
-            <option value="Leopard Snake Chain — EGP 820">Leopard Snake Chain (EGP 820)</option>
-          </select>
-
-          <label class="field-label">Select Charms</label>
-          <div class="charm-options">
-            <button type="button" class="charm-select-btn" onclick="addCustomCharm('Pearl Charm (+120 EGP)', 120)">+ Pearl Charm</button>
-            <button type="button" class="charm-select-btn" onclick="addCustomCharm('Heart Charm (+110 EGP)', 110)">+ Heart Charm</button>
-            <button type="button" class="charm-select-btn" onclick="addCustomCharm('Star Charm (+110 EGP)', 110)">+ Star Charm</button>
-            <button type="button" class="charm-select-btn" onclick="addCustomCharm('Evil Eye Charm (+130 EGP)', 130)">+ Evil Eye</button>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn-primary" onclick="addCustomBraceletToCart()">Add Custom Piece to Bag</button>
-            <button type="button" class="btn-outline" onclick="clearCustomCharms()">Reset Charms</button>
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Curated Edits</p>
+            <h2 class="section-title">Shop by Edit</h2>
           </div>
         </div>
 
-        <div class="custom-preview-box">
-          <div style="width:100%; display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
-            <span id="customFinishLabel">925 Sterling Silver</span>
-            <span id="customTotalLabel" style="color:var(--text-primary); font-weight:500;">EGP 750</span>
-          </div>
-          <div class="bracelet-chain-visual" id="customCharmsPreview">
-            <span style="font-size:12px; color:var(--text-muted);">Tap charms to arrange them on your bracelet</span>
-          </div>
+        <div class="gender-grid">
+          <a href="#collection" class="gender-card" data-filter-cat="Women">
+            <img src="women.jpg" alt="Women Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80'" />
+            <div class="gender-card-overlay">
+              <span class="gender-card-tag">Fine Edit</span>
+              <h3 class="gender-card-title">Women</h3>
+              <span class="gender-card-cta">Explore Now</span>
+            </div>
+          </a>
+
+          <a href="#collection" class="gender-card" data-filter-cat="Men">
+            <img src="men.jpg" alt="Men Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1617038220319-276d3f16b432?auto=format&fit=crop&w=900&q=80'" />
+            <div class="gender-card-overlay">
+              <span class="gender-card-tag">Bold Edit</span>
+              <h3 class="gender-card-title">Men</h3>
+              <span class="gender-card-cta">Explore Now</span>
+            </div>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Main Catalog / Products Grid -->
+    <section class="section-block" id="collection" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <p class="section-eyebrow">The Archive</p>
+            <h2 class="section-title" id="collectionHeading">Featured Pieces</h2>
+          </div>
+          <span id="productsCountLabel" style="font-size:12px; color:var(--text-muted);"></span>
+        </div>
+
+        <div class="filter-bar reveal-item" id="categoryFilters">
+          <button type="button" class="filter-chip active" data-cat="All">All</button>
+          <button type="button" class="filter-chip" data-cat="Women">Women</button>
+          <button type="button" class="filter-chip" data-cat="Men">Men</button>
+          <button type="button" class="filter-chip" data-cat="Bracelets">Bracelets</button>
+          <button type="button" class="filter-chip" data-cat="Necklaces">Necklaces</button>
+          <button type="button" class="filter-chip" data-cat="Rings">Rings</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Dedicated Single Product Page View -->
+  <main id="productPageView">
+    <div class="container" id="productPageContainer"></div>
+  </main>
 
   <!-- Admin Panel (Hidden by default; opened via 3 taps on WARDA logo or #admin) -->
   <section id="adminPanel">
@@ -1209,14 +1139,14 @@
           <p class="section-eyebrow">Store Management</p>
           <h2 class="section-title">Warda Admin Panel</h2>
         </div>
-        <button type="button" class="btn-outline" onclick="closeAdminPanel()">Close Admin</button>
+        <button type="button" class="btn-outline" id="closeAdminBtn">Close Admin</button>
       </div>
 
       <div id="adminLoginBox" style="max-width:400px; background:var(--bg-card); padding:24px; border:1px solid var(--border-light); margin-bottom:28px;">
         <label class="field-label">Admin Passcode
           <input type="password" id="adminPassInput" class="field-input" placeholder="Enter passcode" />
         </label>
-        <button type="button" class="btn-primary" style="margin-top:14px; width:100%;" onclick="unlockAdmin()">Unlock Panel</button>
+        <button type="button" class="btn-primary" style="margin-top:14px; width:100%;" id="unlockAdminBtn">Unlock Panel</button>
       </div>
 
       <div id="adminWorkspace" style="display:none;">
@@ -1237,7 +1167,7 @@
               <input type="password" id="ghToken" class="field-input" placeholder="github_pat_..." />
             </label>
           </div>
-          <button type="button" class="btn-primary" style="margin-top:14px;" onclick="saveGitHubConfig()">Save GitHub Settings</button>
+          <button type="button" class="btn-primary" style="margin-top:14px;" id="saveGhBtn">Save GitHub Settings</button>
         </div>
 
         <!-- Add Product Form -->
@@ -1275,7 +1205,7 @@
           <label class="field-label" style="margin-top:14px;">Description
             <textarea id="newProdDesc" rows="2" class="field-input" placeholder="Short description of the piece..."></textarea>
           </label>
-          <button type="button" id="publishProductBtn" class="btn-primary" style="margin-top:16px;" onclick="publishNewProduct()">Save &amp; Publish Product</button>
+          <button type="button" id="publishProductBtn" class="btn-primary" style="margin-top:16px;">Save &amp; Publish Product</button>
         </div>
 
         <!-- Existing Products List -->
@@ -1298,10 +1228,9 @@
         <div>
           <div class="footer-heading">Navigation</div>
           <ul class="footer-links">
-            <li><a href="#collection" onclick="filterByCategory('All')">All Collection</a></li>
-            <li><a href="#genderEdits" onclick="filterByCategory('Women')">Women</a></li>
-            <li><a href="#genderEdits" onclick="filterByCategory('Men')">Men</a></li>
-            <li><a href="#customBracelet">Custom Bracelet</a></li>
+            <li><a href="#collection" data-filter-cat="All">All Collection</a></li>
+            <li><a href="#genderEdits" data-filter-cat="Women">Women</a></li>
+            <li><a href="#genderEdits" data-filter-cat="Men">Men</a></li>
           </ul>
         </div>
         <div>
@@ -1320,12 +1249,12 @@
   </footer>
 
   <!-- Cart Drawer -->
-  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop" onclick="if(event.target === this) toggleCartDrawer(false)">
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
     <div class="cart-drawer-panel">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:14px; margin-bottom:18px;">
           <h3 class="font-serif" style="font-size:24px; font-weight:400;">Shopping Bag</h3>
-          <button type="button" onclick="toggleCartDrawer(false)" style="font-size:20px;">✕</button>
+          <button type="button" id="closeCartBtn" style="font-size:20px;">✕</button>
         </div>
         <div id="cartItemsContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
       </div>
@@ -1336,26 +1265,21 @@
           <span id="cartSubtotal">EGP 0</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <button type="button" class="btn-primary" style="width:100%;" onclick="checkoutViaWhatsApp()">Order on WhatsApp</button>
-          <button type="button" class="btn-outline" style="width:100%;" id="paymobDirectBtn" style="display:none;">Pay with Paymob Link</button>
+          <button type="button" class="btn-primary" style="width:100%;" id="whatsappCheckoutBtn">Order on WhatsApp</button>
+          <button type="button" class="btn-outline" style="width:100%; display:none;" id="paymobDirectBtn">Pay with Paymob Link</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Product Detail Modal -->
-  <div class="modal-backdrop" id="productModalBackdrop" onclick="if(event.target === this) closeProductModal()">
-    <div class="modal-card" id="productModalContent"></div>
-  </div>
-
   <!-- Search Modal -->
-  <div class="modal-backdrop" id="searchModalBackdrop" onclick="if(event.target === this) closeSearchModal()">
-    <div class="modal-card" style="max-width:600px;">
+  <div class="modal-backdrop" id="searchModalBackdrop">
+    <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <h3 class="font-serif" style="font-size:24px;">Search Warda</h3>
-        <button type="button" onclick="closeSearchModal()" style="font-size:20px;">✕</button>
+        <button type="button" id="closeSearchBtn" style="font-size:20px;">✕</button>
       </div>
-      <input type="text" id="searchInput" class="field-input" placeholder="Search bracelets, rings, necklaces..." oninput="renderSearchResults()" />
+      <input type="text" id="searchInput" class="field-input" placeholder="Search bracelets, rings, necklaces..." />
       <div id="searchResults" style="margin-top:18px; display:flex; flex-direction:column; gap:12px;"></div>
     </div>
   </div>
@@ -1438,13 +1362,22 @@
       }
     ];
 
+    function loadSavedCart() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('warda_cart') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
     let state = {
       banners: [...DEFAULT_BANNERS],
       products: [...DEFAULT_PRODUCTS],
       activeCategory: 'All',
+      activeProductId: null,
       heroIndex: 0,
-      cart: JSON.parse(localStorage.getItem('warda_cart') || '[]'),
-      customCharms: []
+      cart: loadSavedCart()
     };
 
     let revealObserver = null;
@@ -1466,6 +1399,83 @@
       document.querySelectorAll('.reveal-item').forEach((el) => {
         revealObserver.observe(el);
       });
+    }
+
+    function getProductRouteIdFromHash() {
+      const h = window.location.hash || '';
+      const match = h.match(/^#product\/(.+)$/);
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function openProductPage(productId, updateHash = true) {
+      const prod = state.products.find((p) => String(p.id) === String(productId));
+      if (!prod) return;
+
+      state.activeProductId = prod.id;
+      if (updateHash) {
+        window.location.hash = `#product/${encodeURIComponent(prod.id)}`;
+      }
+
+      document.getElementById('storefrontView').classList.add('hidden');
+      const pageEl = document.getElementById('productPageView');
+      const container = document.getElementById('productPageContainer');
+
+      const galleryImgs = Array.isArray(prod.images) && prod.images.length
+        ? prod.images
+        : [DEFAULT_PRODUCTS[0].images[0]];
+
+      const waText = encodeURIComponent(
+        `Hello Warda, I would like to order: ${prod.title} (EGP ${Number(prod.price || 0).toLocaleString()})`
+      );
+
+      container.innerHTML = `
+        <div class="product-page-topbar">
+          <button type="button" class="back-store-btn" id="backToStoreBtn">← Back to Store</button>
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--text-muted);">${escapeHtml(prod.category || 'Jewelry')}</span>
+        </div>
+
+        <div class="product-page-grid">
+          <div class="product-page-gallery">
+            ${galleryImgs
+              .map(
+                (imgUrl, idx) =>
+                  `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.title)} view ${idx + 1}" />`
+              )
+              .join('')}
+          </div>
+
+          <div class="product-page-details">
+            ${prod.badge ? `<p class="section-eyebrow" style="color:var(--accent-soft);">${escapeHtml(prod.badge)}</p>` : `<p class="section-eyebrow">${escapeHtml(prod.category || 'Warda Piece')}</p>`}
+            <h1 class="font-serif" style="font-size:clamp(30px, 4vw, 44px); font-weight:400; line-height:1.1; margin-bottom:10px;">${escapeHtml(prod.title)}</h1>
+            <p style="font-size:18px; font-weight:500; margin-bottom:18px;">EGP ${Number(prod.price || 0).toLocaleString()}</p>
+            <p style="font-size:14px; color:var(--text-secondary); line-height:1.65; margin-bottom:26px;">${escapeHtml(prod.description || 'Handcrafted piece from Warda.')}</p>
+
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:380px;">
+              <button type="button" class="btn-primary" style="width:100%; padding:13px 20px;" data-add-cart="${escapeHtml(prod.id)}">Add to Shopping Bag</button>
+              <a class="btn-outline" style="width:100%; padding:12px 20px;" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}">Order on WhatsApp</a>
+              ${
+                prod.paymobUrl
+                  ? `<a class="btn-outline" style="width:100%; padding:12px 20px;" target="_blank" rel="noopener" href="${escapeHtml(prod.paymobUrl)}">Pay via Paymob Link</a>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      pageEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showStorefrontView(clearProductHash = true) {
+      state.activeProductId = null;
+      document.getElementById('productPageView').classList.remove('active');
+      document.getElementById('storefrontView').classList.remove('hidden');
+
+      if (clearProductHash && (window.location.hash || '').startsWith('#product/')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      initRevealObserver();
     }
 
     async function loadCatalogFromRepo() {
@@ -1493,7 +1503,7 @@
               ? p.images
               : [p.image || DEFAULT_PRODUCTS[idx % DEFAULT_PRODUCTS.length].images[0]];
             return {
-              id: p.id || `prod-${idx + 1}`,
+              id: String(p.id || `prod-${idx + 1}`),
               title: p.title || p.name || 'Warda Piece',
               price: Number(p.price || p.basePrice || 0),
               category: p.category || 'All',
@@ -1512,6 +1522,11 @@
       renderProducts();
       renderAdminProductList();
       initRevealObserver();
+
+      const routeId = getProductRouteIdFromHash();
+      if (routeId) {
+        openProductPage(routeId, false);
+      }
     }
 
     function renderHero() {
@@ -1532,7 +1547,7 @@
       dotsEl.innerHTML = state.banners
         .map(
           (_, i) =>
-            `<button type="button" class="hero-dot ${i === state.heroIndex ? 'active' : ''}" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+            `<button type="button" class="hero-dot ${i === state.heroIndex ? 'active' : ''}" data-hero-dot="${i}" aria-label="Slide ${i + 1}"></button>`
         )
         .join('');
 
@@ -1540,7 +1555,8 @@
     }
 
     function setHeroSlide(index) {
-      state.heroIndex = index % state.banners.length;
+      if (!state.banners.length) return;
+      state.heroIndex = ((index % state.banners.length) + state.banners.length) % state.banners.length;
       updateHeroSlide();
     }
 
@@ -1563,12 +1579,13 @@
     }
 
     function filterByCategory(category) {
-      state.activeCategory = category;
+      showStorefrontView(true);
+      state.activeCategory = category || 'All';
       document.querySelectorAll('.filter-chip').forEach((chip) => {
-        chip.classList.toggle('active', chip.dataset.cat === category);
+        chip.classList.toggle('active', chip.dataset.cat === state.activeCategory);
       });
       document.getElementById('collectionHeading').textContent =
-        category === 'All' ? 'Featured Pieces' : `${category} Edit`;
+        state.activeCategory === 'All' ? 'Featured Pieces' : `${state.activeCategory} Edit`;
       renderProducts();
       initRevealObserver();
     }
@@ -1596,20 +1613,20 @@
 
       grid.innerHTML = list
         .map((product, idx) => {
-          // Only first 2 images for clean horizontal swipe on card
           const swipeImages = (product.images || []).slice(0, 2);
           const hasSecond = swipeImages.length > 1;
+          const safeId = escapeHtml(product.id);
 
           return `
             <article class="product-card reveal-item" style="transition-delay: ${Math.min(idx * 55, 280)}ms;">
               <div class="product-media-wrap">
                 ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
 
-                <div class="product-swipe-track" data-swipe-track onscroll="syncSwipeDots(this)">
+                <div class="product-swipe-track" data-swipe-track>
                   ${swipeImages
                     .map(
                       (imgUrl, sIdx) => `
-                      <div class="product-slide" onclick="openProductModal('${escapeHtml(product.id)}')">
+                      <div class="product-slide" data-open-product="${safeId}">
                         <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.title)} ${sIdx + 1}" loading="lazy" />
                       </div>
                     `
@@ -1618,8 +1635,8 @@
                 </div>
 
                 <div class="product-quick-actions">
-                  <button type="button" class="quick-btn" onclick="openProductModal('${escapeHtml(product.id)}')">Quick View</button>
-                  <button type="button" class="quick-btn" onclick="addToCart('${escapeHtml(product.id)}')">+ Bag</button>
+                  <button type="button" class="quick-btn" data-open-product="${safeId}">View Page</button>
+                  <button type="button" class="quick-btn" data-add-cart="${safeId}">+ Bag</button>
                 </div>
 
                 ${
@@ -1637,11 +1654,11 @@
                 ${hasSecond ? `<span>Swipe ↔</span>` : ''}
               </div>
 
-              <h3 class="product-title" onclick="openProductModal('${escapeHtml(product.id)}')">${escapeHtml(product.title)}</h3>
+              <h3 class="product-title" data-open-product="${safeId}">${escapeHtml(product.title)}</h3>
 
               <div class="product-price-row">
                 <span class="product-price">EGP ${Number(product.price || 0).toLocaleString()}</span>
-                <button type="button" class="add-bag-inline" onclick="addToCart('${escapeHtml(product.id)}')">Add to Bag</button>
+                <button type="button" class="add-bag-inline" data-add-cart="${safeId}">Add to Bag</button>
               </div>
             </article>
           `;
@@ -1665,15 +1682,15 @@
     }
 
     function updateCartBadge() {
-      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalQty = state.cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
       const badge = document.getElementById('cartCount');
       if (badge) badge.textContent = totalQty;
     }
 
     function addToCart(productId) {
-      const prod = state.products.find((p) => p.id === productId);
+      const prod = state.products.find((p) => String(p.id) === String(productId));
       if (!prod) return;
-      const existing = state.cart.find((item) => item.id === productId);
+      const existing = state.cart.find((item) => String(item.id) === String(prod.id));
       if (existing) {
         existing.qty += 1;
       } else {
@@ -1720,17 +1737,18 @@
       let subtotal = 0;
       container.innerHTML = state.cart
         .map((item, idx) => {
-          subtotal += item.price * item.qty;
+          const linePrice = Number(item.price || 0) * Number(item.qty || 1);
+          subtotal += linePrice;
           return `
             <div style="display:flex; gap:12px; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:12px;">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:64px; height:76px; object-fit:cover; background:var(--bg-secondary);" />
               <div style="flex:1;">
                 <div style="font-family:var(--font-serif); font-size:17px;">${escapeHtml(item.title)}</div>
-                <div style="font-size:12px; color:var(--text-secondary);">EGP ${Number(item.price).toLocaleString()}</div>
+                <div style="font-size:12px; color:var(--text-secondary);">EGP ${Number(item.price || 0).toLocaleString()}</div>
                 <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
-                  <button type="button" onclick="changeCartQty(${idx}, -1)" style="border:1px solid var(--border-medium); width:24px; height:24px;">-</button>
+                  <button type="button" data-cart-qty="${idx}" data-cart-delta="-1" style="border:1px solid var(--border-medium); width:24px; height:24px;">-</button>
                   <span style="font-size:12px;">${item.qty}</span>
-                  <button type="button" onclick="changeCartQty(${idx}, 1)" style="border:1px solid var(--border-medium); width:24px; height:24px;">+</button>
+                  <button type="button" data-cart-qty="${idx}" data-cart-delta="1" style="border:1px solid var(--border-medium); width:24px; height:24px;">+</button>
                 </div>
               </div>
             </div>
@@ -1744,9 +1762,10 @@
       if (paymobBtn) {
         if (firstPaymob) {
           paymobBtn.style.display = 'inline-flex';
-          paymobBtn.onclick = () => window.open(firstPaymob, '_blank', 'noopener');
+          paymobBtn.dataset.paymobUrl = firstPaymob;
         } else {
           paymobBtn.style.display = 'none';
+          paymobBtn.dataset.paymobUrl = '';
         }
       }
     }
@@ -1754,111 +1773,11 @@
     function checkoutViaWhatsApp() {
       if (!state.cart.length) return;
       const lines = state.cart.map(
-        (item) => `• ${item.title} (x${item.qty}) — EGP ${(item.price * item.qty).toLocaleString()}`
+        (item) => `• ${item.title} (x${item.qty}) — EGP ${(Number(item.price || 0) * Number(item.qty || 1)).toLocaleString()}`
       );
-      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const msg = `Hello Warda, I would like to order:\n${lines.join('\n')}\nTotal: EGP ${total.toLocaleString()}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
-
-    // Custom Bracelet Builder
-    function addCustomCharm(label, price) {
-      state.customCharms.push({ label, price });
-      renderCustomBraceletPreview();
-    }
-
-    function clearCustomCharms() {
-      state.customCharms = [];
-      renderCustomBraceletPreview();
-    }
-
-    function getCustomBraceletPrice() {
-      const finishVal = document.getElementById('customChainFinish')?.value || '';
-      const match = finishVal.match(/(\d+)/);
-      const base = match ? Number(match[1]) : 750;
-      const charmsSum = state.customCharms.reduce((s, c) => s + c.price, 0);
-      return base + charmsSum;
-    }
-
-    function renderCustomBraceletPreview() {
-      const finishSelect = document.getElementById('customChainFinish');
-      const finishLabel = document.getElementById('customFinishLabel');
-      const totalLabel = document.getElementById('customTotalLabel');
-      const preview = document.getElementById('customCharmsPreview');
-
-      if (finishSelect && finishLabel) {
-        finishLabel.textContent = finishSelect.value.split('—')[0].trim();
-      }
-      if (totalLabel) {
-        totalLabel.textContent = `EGP ${getCustomBraceletPrice().toLocaleString()}`;
-      }
-      if (preview) {
-        if (!state.customCharms.length) {
-          preview.innerHTML = `<span style="font-size:12px; color:var(--text-muted);">Tap charms to arrange them on your bracelet</span>`;
-        } else {
-          preview.innerHTML = state.customCharms
-            .map((c, idx) => `<span class="charm-pill">${escapeHtml(c.label.split('(')[0].trim())} <button type="button" onclick="removeCharm(${idx})">✕</button></span>`)
-            .join('');
-        }
-      }
-    }
-
-    function removeCharm(idx) {
-      state.customCharms.splice(idx, 1);
-      renderCustomBraceletPreview();
-    }
-
-    function addCustomBraceletToCart() {
-      const finishName = (document.getElementById('customChainFinish')?.value || 'Custom Bracelet').split('—')[0].trim();
-      const charmNames = state.customCharms.map((c) => c.label.split('(')[0].trim()).join(', ');
-      const title = charmNames ? `Custom Bracelet (${finishName}: ${charmNames})` : `Custom Bracelet (${finishName})`;
-
-      state.cart.push({
-        id: `custom-${Date.now()}`,
-        title,
-        price: getCustomBraceletPrice(),
-        image: state.products[0]?.images?.[0] || DEFAULT_PRODUCTS[0].images[0],
-        qty: 1
-      });
-      saveCart();
-      toggleCartDrawer(true);
-    }
-
-    // Product Modal
-    function openProductModal(productId) {
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-
-      const modal = document.getElementById('productModalContent');
-      modal.innerHTML = `
-        <div style="display:flex; justify-content:flex-end;">
-          <button type="button" onclick="closeProductModal()" style="font-size:20px;">✕</button>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px; margin-top:8px;">
-          <div style="display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory;">
-            ${(prod.images || [])
-              .map(
-                (img) => `<img src="${escapeHtml(img)}" alt="${escapeHtml(prod.title)}" style="width:100%; aspect-ratio:4/5; object-fit:cover; scroll-snap-align:start; background:var(--bg-secondary);" />`
-              )
-              .join('')}
-          </div>
-          <div>
-            <p class="section-eyebrow">${escapeHtml(prod.category || 'Jewelry')}</p>
-            <h2 class="font-serif" style="font-size:30px; font-weight:400; margin-bottom:8px;">${escapeHtml(prod.title)}</h2>
-            <p style="font-size:16px; font-weight:500; margin-bottom:14px;">EGP ${Number(prod.price || 0).toLocaleString()}</p>
-            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:22px;">${escapeHtml(prod.description || 'Handcrafted piece from Warda.')}</p>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button type="button" class="btn-primary" onclick="addToCart('${escapeHtml(prod.id)}'); closeProductModal();">Add to Shopping Bag</button>
-              <a class="btn-outline" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Warda, I'm interested in: ${prod.title} (EGP ${prod.price})`)}">Order via WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      `;
-      document.getElementById('productModalBackdrop').classList.add('open');
-    }
-
-    function closeProductModal() {
-      document.getElementById('productModalBackdrop').classList.remove('open');
     }
 
     // Search Modal
@@ -1887,7 +1806,7 @@
             .slice(0, 8)
             .map(
               (p) => `
-              <div onclick="closeSearchModal(); openProductModal('${escapeHtml(p.id)}');" style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border-light); cursor:pointer;">
+              <div data-open-product="${escapeHtml(p.id)}" data-close-search="1" style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border-light); cursor:pointer;">
                 <div style="display:flex; align-items:center; gap:12px;">
                   <img src="${escapeHtml(p.images?.[0] || '')}" alt="${escapeHtml(p.title)}" style="width:44px; height:52px; object-fit:cover;" />
                   <div>
@@ -1911,20 +1830,6 @@
     // Admin Access & GitHub Publishing
     let logoTapCount = 0;
     let logoTapTimer = null;
-
-    function handleLogoTap(e) {
-      logoTapCount += 1;
-      clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => {
-        logoTapCount = 0;
-      }, 900);
-
-      if (logoTapCount >= 3) {
-        e.preventDefault();
-        logoTapCount = 0;
-        openAdminPanel();
-      }
-    }
 
     function openAdminPanel() {
       const panel = document.getElementById('adminPanel');
@@ -2042,9 +1947,10 @@
       try {
         const stamp = Date.now();
         const uploadedImages = [];
+        const selectedFiles = [file1, file2].filter(Boolean);
 
-        for (let i = 0; i < [file1, file2].filter(Boolean).length; i++) {
-          const f = [file1, file2].filter(Boolean)[i];
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const f = selectedFiles[i];
           const safeName = `${stamp}-${i + 1}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           const imgPath = `images/${safeName}`;
           const b64 = await fileToBase64(f);
@@ -2122,15 +2028,140 @@
         .replace(/'/g, '&#39;');
     }
 
+    function bindEvents() {
+      document.addEventListener('click', (e) => {
+        const openProdEl = e.target.closest('[data-open-product]');
+        if (openProdEl) {
+          const pid = openProdEl.getAttribute('data-open-product');
+          if (openProdEl.hasAttribute('data-close-search')) {
+            closeSearchModal();
+          }
+          openProductPage(pid, true);
+          return;
+        }
+
+        const addCartEl = e.target.closest('[data-add-cart]');
+        if (addCartEl) {
+          e.preventDefault();
+          e.stopPropagation();
+          addToCart(addCartEl.getAttribute('data-add-cart'));
+          return;
+        }
+
+        const filterCatEl = e.target.closest('[data-filter-cat]');
+        if (filterCatEl) {
+          const cat = filterCatEl.getAttribute('data-filter-cat');
+          toggleMobileMenu(false);
+          filterByCategory(cat);
+          return;
+        }
+
+        const chipEl = e.target.closest('.filter-chip');
+        if (chipEl) {
+          filterByCategory(chipEl.getAttribute('data-cat') || 'All');
+          return;
+        }
+
+        const dotEl = e.target.closest('[data-hero-dot]');
+        if (dotEl) {
+          setHeroSlide(Number(dotEl.getAttribute('data-hero-dot') || 0));
+          return;
+        }
+
+        const qtyBtn = e.target.closest('[data-cart-qty]');
+        if (qtyBtn) {
+          const idx = Number(qtyBtn.getAttribute('data-cart-qty'));
+          const delta = Number(qtyBtn.getAttribute('data-cart-delta'));
+          changeCartQty(idx, delta);
+          return;
+        }
+
+        if (e.target.closest('#backToStoreBtn')) {
+          showStorefrontView(true);
+        }
+      });
+
+      document.addEventListener(
+        'scroll',
+        (e) => {
+          const track = e.target?.closest?.('[data-swipe-track]');
+          if (track) syncSwipeDots(track);
+        },
+        true
+      );
+
+      document.getElementById('brandLogoBtn')?.addEventListener('click', (e) => {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => {
+          logoTapCount = 0;
+        }, 900);
+
+        if (logoTapCount >= 3) {
+          e.preventDefault();
+          logoTapCount = 0;
+          openAdminPanel();
+          return;
+        }
+
+        if (state.activeProductId) {
+          e.preventDefault();
+          showStorefrontView(true);
+        }
+      });
+
+      document.getElementById('openMobileMenuBtn')?.addEventListener('click', () => toggleMobileMenu(true));
+      document.getElementById('closeMobileMenuBtn')?.addEventListener('click', () => toggleMobileMenu(false));
+      document.getElementById('mobileNavDrawer')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) toggleMobileMenu(false);
+      });
+
+      document.getElementById('openSearchBtn')?.addEventListener('click', openSearchModal);
+      document.getElementById('closeSearchBtn')?.addEventListener('click', closeSearchModal);
+      document.getElementById('searchModalBackdrop')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeSearchModal();
+      });
+      document.getElementById('searchInput')?.addEventListener('input', renderSearchResults);
+
+      document.getElementById('openCartBtn')?.addEventListener('click', () => toggleCartDrawer(true));
+      document.getElementById('closeCartBtn')?.addEventListener('click', () => toggleCartDrawer(false));
+      document.getElementById('cartDrawerBackdrop')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) toggleCartDrawer(false);
+      });
+      document.getElementById('whatsappCheckoutBtn')?.addEventListener('click', checkoutViaWhatsApp);
+      document.getElementById('paymobDirectBtn')?.addEventListener('click', (e) => {
+        const url = e.currentTarget.dataset.paymobUrl;
+        if (url) window.open(url, '_blank', 'noopener');
+      });
+
+      document.getElementById('closeAdminBtn')?.addEventListener('click', closeAdminPanel);
+      document.getElementById('unlockAdminBtn')?.addEventListener('click', unlockAdmin);
+      document.getElementById('saveGhBtn')?.addEventListener('click', saveGitHubConfig);
+      document.getElementById('publishProductBtn')?.addEventListener('click', publishNewProduct);
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#admin') {
+          openAdminPanel();
+          return;
+        }
+        const pid = getProductRouteIdFromHash();
+        if (pid) {
+          openProductPage(pid, false);
+        } else if (state.activeProductId) {
+          showStorefrontView(false);
+        }
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearSpan').textContent = new Date().getFullYear();
+      bindEvents();
       if (window.location.hash === '#admin') {
         openAdminPanel();
       }
       updateCartBadge();
       renderHero();
       renderProducts();
-      renderCustomBraceletPreview();
       initRevealObserver();
       loadCatalogFromRepo();
 
