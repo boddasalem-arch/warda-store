@@ -103,7 +103,6 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-light);
-      transition: background-color 0.3s ease;
     }
 
     .header-inner {
@@ -117,11 +116,11 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-link {
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       font-weight: 400;
@@ -313,6 +312,23 @@
       top: 90px;
     }
 
+    .spec-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .spec-pill {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      border: 1px solid var(--border-medium);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
     /* Hero Section - Compact Editorial Banner */
     .hero-section {
       position: relative;
@@ -437,7 +453,7 @@
 
     /* Sections General */
     .section-block {
-      padding: clamp(44px, 6vw, 84px) 0;
+      padding: clamp(40px, 5.5vw, 76px) 0;
     }
 
     .section-header {
@@ -445,24 +461,33 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: clamp(22px, 3vw, 36px);
+      margin-bottom: clamp(20px, 3vw, 32px);
       flex-wrap: wrap;
     }
 
     .section-eyebrow {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.18em;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 3.6vw, 42px);
+      font-size: clamp(28px, 3.5vw, 40px);
       font-weight: 400;
       line-height: 1.1;
       color: var(--text-primary);
+    }
+
+    .section-action-link {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-medium);
+      padding-bottom: 2px;
     }
 
     /* Men & Women Side-by-Side Cards */
@@ -541,26 +566,45 @@
       color: var(--text-primary);
     }
 
-    /* Filter Tabs */
-    .filter-bar {
+    /* Linked Filter Matrix */
+    .linked-filters-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-group-row {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 24px;
       scrollbar-width: none;
+      padding-bottom: 2px;
     }
 
-    .filter-bar::-webkit-scrollbar {
+    .filter-group-row::-webkit-scrollbar {
       display: none;
     }
 
+    .filter-group-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      min-width: 112px;
+      flex-shrink: 0;
+    }
+
     .filter-chip {
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-medium);
-      font-size: 11px;
+      background-color: var(--bg-card);
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-secondary);
@@ -575,7 +619,7 @@
       border-color: var(--text-primary);
     }
 
-    /* Products Grid */
+    /* Products Grid (Artsy Silver Editorial Grid) */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -593,7 +637,7 @@
       aspect-ratio: 4 / 5;
       background-color: var(--bg-secondary);
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     /* Horizontal Swipe Gallery for First 2 Product Images */
@@ -639,9 +683,9 @@
       top: 10px;
       left: 10px;
       z-index: 3;
-      background-color: rgba(250, 249, 247, 0.92);
+      background-color: rgba(250, 249, 247, 0.94);
       color: var(--text-primary);
-      font-size: 9.5px;
+      font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       padding: 4px 8px;
@@ -710,16 +754,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 9.5px;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .product-title {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 400;
       color: var(--text-primary);
       line-height: 1.2;
@@ -833,12 +877,12 @@
 
     .modal-card {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       max-height: 90vh;
       overflow-y: auto;
       background-color: var(--bg-primary);
       border: 1px solid var(--border-light);
-      padding: clamp(20px, 3.5vw, 36px);
+      padding: clamp(20px, 3.5vw, 34px);
       position: relative;
     }
 
@@ -870,7 +914,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
+      padding: 10px 18px;
       background-color: var(--text-primary);
       color: #FAF9F7;
       font-size: 11px;
@@ -888,7 +932,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border: 1px solid var(--border-medium);
       background-color: transparent;
       color: var(--text-primary);
@@ -921,6 +965,12 @@
       gap: 14px;
     }
 
+    .admin-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
     .field-input {
       width: 100%;
       padding: 10px 12px;
@@ -937,6 +987,17 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--text-secondary);
+    }
+
+    .admin-prod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-primary);
+      flex-wrap: wrap;
     }
 
     /* Responsive Breakpoints */
@@ -984,7 +1045,8 @@
       .product-quick-actions {
         display: none;
       }
-      .admin-grid-2 {
+      .admin-grid-2,
+      .admin-grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -996,9 +1058,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="nav-left">
-        <a href="#collection" class="nav-link" data-filter-cat="All">Shop All</a>
-        <a href="#genderEdits" class="nav-link" data-filter-cat="Women">Women</a>
-        <a href="#genderEdits" class="nav-link" data-filter-cat="Men">Men</a>
+        <a href="#collection" class="nav-link" data-jump-feature="All">Shop All</a>
+        <a href="#newArrivalsSection" class="nav-link">New Arrivals</a>
+        <a href="#bestSellerSection" class="nav-link">Best Seller</a>
+        <a href="#genderEdits" class="nav-link">Women &amp; Men</a>
       </div>
 
       <button type="button" class="mobile-menu-btn" aria-label="Open menu" id="openMobileMenuBtn">
@@ -1040,9 +1103,10 @@
           <button type="button" id="closeMobileMenuBtn" aria-label="Close menu" style="font-size:22px;">✕</button>
         </div>
         <div class="mobile-nav-links">
-          <a href="#collection" data-filter-cat="All">All Pieces</a>
-          <a href="#genderEdits" data-filter-cat="Women">Women Edit</a>
-          <a href="#genderEdits" data-filter-cat="Men">Men Edit</a>
+          <a href="#collection" data-jump-feature="All">All Pieces</a>
+          <a href="#newArrivalsSection" data-jump-feature="New Arrivals">New Arrivals</a>
+          <a href="#bestSellerSection" data-jump-feature="Best Seller">Best Seller</a>
+          <a href="#genderEdits">Women &amp; Men</a>
         </div>
       </div>
       <div style="font-size:12px; color:var(--text-muted);">
@@ -1069,18 +1133,32 @@
       <div class="hero-controls" id="heroDots"></div>
     </section>
 
-    <!-- Women & Men Side-by-Side Section -->
-    <section class="section-block reveal-item" id="genderEdits">
+    <!-- New Arrivals Section (Artsy Silver Editorial Grid) -->
+    <section class="section-block reveal-item" id="newArrivalsSection">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">Curated Edits</p>
+            <p class="section-eyebrow">Latest Releases</p>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="#collection" class="section-action-link" data-jump-feature="New Arrivals">View All</a>
+        </div>
+        <div class="products-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Women & Men Side-by-Side Section -->
+    <section class="section-block reveal-item" id="genderEdits" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Target Gender</p>
             <h2 class="section-title">Shop by Edit</h2>
           </div>
         </div>
 
         <div class="gender-grid">
-          <a href="#collection" class="gender-card" data-filter-cat="Women">
+          <a href="#collection" class="gender-card" data-select-gender="Women">
             <img src="women.jpg" alt="Women Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80'" />
             <div class="gender-card-overlay">
               <span class="gender-card-tag">Fine Edit</span>
@@ -1089,7 +1167,7 @@
             </div>
           </a>
 
-          <a href="#collection" class="gender-card" data-filter-cat="Men">
+          <a href="#collection" class="gender-card" data-select-gender="Men">
             <img src="men.jpg" alt="Men Jewelry Collection" onerror="this.src='https://images.unsplash.com/photo-1617038220319-276d3f16b432?auto=format&fit=crop&w=900&q=80'" />
             <div class="gender-card-overlay">
               <span class="gender-card-tag">Bold Edit</span>
@@ -1101,24 +1179,61 @@
       </div>
     </section>
 
-    <!-- Main Catalog / Products Grid -->
+    <!-- Best Seller Section (Artsy Silver Editorial Grid) -->
+    <section class="section-block reveal-item" id="bestSellerSection" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Most Loved</p>
+            <h2 class="section-title">Best Seller</h2>
+          </div>
+          <a href="#collection" class="section-action-link" data-jump-feature="Best Seller">View All</a>
+        </div>
+        <div class="products-grid" id="bestSellerGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Linked Catalog with Auto-Sorting -->
     <section class="section-block" id="collection" style="padding-top: 12px;">
       <div class="container">
         <div class="section-header reveal-item">
           <div>
-            <p class="section-eyebrow">The Archive</p>
-            <h2 class="section-title" id="collectionHeading">Featured Pieces</h2>
+            <p class="section-eyebrow">Auto-Sorted Archive</p>
+            <h2 class="section-title" id="collectionHeading">All Pieces</h2>
           </div>
-          <span id="productsCountLabel" style="font-size:12px; color:var(--text-muted);"></span>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span id="productsCountLabel" style="font-size:12px; color:var(--text-muted);"></span>
+            <button type="button" class="section-action-link" id="resetFiltersBtn">Reset Filters</button>
+          </div>
         </div>
 
-        <div class="filter-bar reveal-item" id="categoryFilters">
-          <button type="button" class="filter-chip active" data-cat="All">All</button>
-          <button type="button" class="filter-chip" data-cat="Women">Women</button>
-          <button type="button" class="filter-chip" data-cat="Men">Men</button>
-          <button type="button" class="filter-chip" data-cat="Bracelets">Bracelets</button>
-          <button type="button" class="filter-chip" data-cat="Necklaces">Necklaces</button>
-          <button type="button" class="filter-chip" data-cat="Rings">Rings</button>
+        <div class="linked-filters-box reveal-item">
+          <!-- 1. Jewelry Category -->
+          <div class="filter-group-row" id="jewelryCategoryBar">
+            <span class="filter-group-label">Jewelry Category</span>
+            <button type="button" class="filter-chip active" data-filter-type="category" data-val="All">All</button>
+            <button type="button" class="filter-chip" data-filter-type="category" data-val="Bracelets">Bracelets</button>
+            <button type="button" class="filter-chip" data-filter-type="category" data-val="Necklaces">Necklaces</button>
+            <button type="button" class="filter-chip" data-filter-type="category" data-val="Rings">Rings</button>
+          </div>
+
+          <!-- 2. Feature Section -->
+          <div class="filter-group-row" id="featureSectionBar">
+            <span class="filter-group-label">Feature Section</span>
+            <button type="button" class="filter-chip active" data-filter-type="feature" data-val="All">All</button>
+            <button type="button" class="filter-chip" data-filter-type="feature" data-val="New Arrivals">New Arrivals</button>
+            <button type="button" class="filter-chip" data-filter-type="feature" data-val="Best Seller">Best Seller</button>
+            <button type="button" class="filter-chip" data-filter-type="feature" data-val="Wedding Edit">Wedding Edit</button>
+          </div>
+
+          <!-- 3. Target Gender -->
+          <div class="filter-group-row" id="targetGenderBar">
+            <span class="filter-group-label">Target Gender</span>
+            <button type="button" class="filter-chip active" data-filter-type="gender" data-val="All">All</button>
+            <button type="button" class="filter-chip" data-filter-type="gender" data-val="Women">Women</button>
+            <button type="button" class="filter-chip" data-filter-type="gender" data-val="Men">Men</button>
+            <button type="button" class="filter-chip" data-filter-type="gender" data-val="Unisex">Unisex</button>
+          </div>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
@@ -1170,9 +1285,15 @@
           <button type="button" class="btn-primary" style="margin-top:14px;" id="saveGhBtn">Save GitHub Settings</button>
         </div>
 
-        <!-- Add Product Form -->
+        <!-- Add / Edit Product Form -->
         <div style="background:var(--bg-card); padding:22px; border:1px solid var(--border-light); margin-bottom:24px;">
-          <h3 class="font-serif" style="font-size:22px; margin-bottom:14px;">Add New Product</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h3 class="font-serif" style="font-size:22px;" id="adminFormTitle">Add New Product</h3>
+            <button type="button" class="btn-outline" style="display:none;" id="cancelEditProdBtn">Cancel Edit</button>
+          </div>
+
+          <input type="hidden" id="editingProdId" value="" />
+
           <div class="admin-grid-2">
             <label class="field-label">Product Title
               <input type="text" id="newProdTitle" class="field-input" placeholder="e.g. Luna Silver Cuff" />
@@ -1180,18 +1301,35 @@
             <label class="field-label">Price (EGP)
               <input type="number" id="newProdPrice" class="field-input" placeholder="850" />
             </label>
-            <label class="field-label">Category
-              <select id="newProdCat" class="field-input">
-                <option value="Women">Women</option>
-                <option value="Men">Men</option>
+          </div>
+
+          <div class="admin-grid-3" style="margin-top:14px;">
+            <label class="field-label">Jewelry Category
+              <select id="newProdCategory" class="field-input">
                 <option value="Bracelets">Bracelets</option>
                 <option value="Necklaces">Necklaces</option>
                 <option value="Rings">Rings</option>
               </select>
             </label>
-            <label class="field-label">Badge (Optional)
-              <input type="text" id="newProdBadge" class="field-input" placeholder="New / Best Seller" />
+
+            <label class="field-label">Feature Section
+              <select id="newProdFeature" class="field-input">
+                <option value="New Arrivals">New Arrivals</option>
+                <option value="Best Seller">Best Seller</option>
+                <option value="Wedding Edit">Wedding Edit</option>
+              </select>
             </label>
+
+            <label class="field-label">Target Gender
+              <select id="newProdGender" class="field-input">
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="admin-grid-2" style="margin-top:14px;">
             <label class="field-label">Primary Image (Image 1)
               <input type="file" id="newProdImg1" accept="image/*" class="field-input" />
             </label>
@@ -1199,6 +1337,7 @@
               <input type="file" id="newProdImg2" accept="image/*" class="field-input" />
             </label>
           </div>
+
           <label class="field-label" style="margin-top:14px;">Paymob Quick Link (Optional)
             <input type="url" id="newProdPaymob" class="field-input" placeholder="https://accept.paymob.com/..." />
           </label>
@@ -1208,7 +1347,7 @@
           <button type="button" id="publishProductBtn" class="btn-primary" style="margin-top:16px;">Save &amp; Publish Product</button>
         </div>
 
-        <!-- Existing Products List -->
+        <!-- Existing Products List with Edit & Delete -->
         <div style="background:var(--bg-card); padding:22px; border:1px solid var(--border-light);">
           <h3 class="font-serif" style="font-size:22px; margin-bottom:12px;">Current Catalog Products</h3>
           <div id="adminProductList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -1228,9 +1367,10 @@
         <div>
           <div class="footer-heading">Navigation</div>
           <ul class="footer-links">
-            <li><a href="#collection" data-filter-cat="All">All Collection</a></li>
-            <li><a href="#genderEdits" data-filter-cat="Women">Women</a></li>
-            <li><a href="#genderEdits" data-filter-cat="Men">Men</a></li>
+            <li><a href="#collection" data-jump-feature="All">All Collection</a></li>
+            <li><a href="#newArrivalsSection">New Arrivals</a></li>
+            <li><a href="#bestSellerSection">Best Seller</a></li>
+            <li><a href="#genderEdits">Women &amp; Men</a></li>
           </ul>
         </div>
         <div>
@@ -1286,7 +1426,7 @@
 
   <script>
     const WHATSAPP_NUMBER = '201017166917';
-    const ADMIN_PASSCODE = 'warda2026';
+    const ADMIN_PASSCODE = '3307696';
 
     const DEFAULT_BANNERS = [
       {
@@ -1312,8 +1452,9 @@
         id: 'p-1',
         title: 'Aurelia Silver Chain',
         price: 850,
-        category: 'Necklaces',
-        badge: 'New',
+        jewelryCategory: 'Necklaces',
+        featureSection: 'New Arrivals',
+        targetGender: 'Women',
         description: 'Fine sterling silver chain with luminous finish.',
         paymobUrl: '',
         images: [
@@ -1325,8 +1466,9 @@
         id: 'p-2',
         title: 'Serene Link Bracelet',
         price: 720,
-        category: 'Bracelets',
-        badge: 'Best Seller',
+        jewelryCategory: 'Bracelets',
+        featureSection: 'Best Seller',
+        targetGender: 'Unisex',
         description: 'Hand-finished links designed for comfortable daily wear.',
         paymobUrl: '',
         images: [
@@ -1338,8 +1480,9 @@
         id: 'p-3',
         title: 'Solstice Signet Ring',
         price: 680,
-        category: 'Rings',
-        badge: '',
+        jewelryCategory: 'Rings',
+        featureSection: 'Best Seller',
+        targetGender: 'Women',
         description: 'Smooth architectural ring with warm metallic reflection.',
         paymobUrl: '',
         images: [
@@ -1351,8 +1494,9 @@
         id: 'p-4',
         title: 'Nocturne Men Cuff',
         price: 940,
-        category: 'Men',
-        badge: 'New',
+        jewelryCategory: 'Bracelets',
+        featureSection: 'New Arrivals',
+        targetGender: 'Men',
         description: 'Structured open cuff crafted for understated strength.',
         paymobUrl: '',
         images: [
@@ -1361,6 +1505,43 @@
         ]
       }
     ];
+
+    function normalizeProduct(p, idx = 0) {
+      const rawCat = String(p.jewelryCategory || p.category || '').trim();
+      const rawFeat = String(p.featureSection || p.badge || '').trim();
+      const rawGen = String(p.targetGender || p.gender || '').trim();
+
+      let jewelryCategory = 'Bracelets';
+      if (/neck/i.test(rawCat)) jewelryCategory = 'Necklaces';
+      else if (/ring/i.test(rawCat)) jewelryCategory = 'Rings';
+      else if (/brace/i.test(rawCat)) jewelryCategory = 'Bracelets';
+
+      let featureSection = 'New Arrivals';
+      if (/best/i.test(rawFeat)) featureSection = 'Best Seller';
+      else if (/wed/i.test(rawFeat)) featureSection = 'Wedding Edit';
+      else if (/new/i.test(rawFeat)) featureSection = 'New Arrivals';
+
+      let targetGender = 'Unisex';
+      if (/^men$/i.test(rawGen) || /^men$/i.test(rawCat)) targetGender = 'Men';
+      else if (/women/i.test(rawGen) || /women/i.test(rawCat)) targetGender = 'Women';
+      else if (/uni/i.test(rawGen)) targetGender = 'Unisex';
+
+      const imgs = Array.isArray(p.images) && p.images.length
+        ? p.images
+        : [p.image || DEFAULT_PRODUCTS[idx % DEFAULT_PRODUCTS.length].images[0]];
+
+      return {
+        id: String(p.id || `prod-${idx + 1}`),
+        title: p.title || p.name || 'Warda Piece',
+        price: Number(p.price || p.basePrice || 0),
+        jewelryCategory,
+        featureSection,
+        targetGender,
+        description: p.description || '',
+        paymobUrl: p.paymobUrl || p.paymobLink || '',
+        images: imgs
+      };
+    }
 
     function loadSavedCart() {
       try {
@@ -1373,8 +1554,12 @@
 
     let state = {
       banners: [...DEFAULT_BANNERS],
-      products: [...DEFAULT_PRODUCTS],
-      activeCategory: 'All',
+      products: DEFAULT_PRODUCTS.map((p, i) => normalizeProduct(p, i)),
+      filters: {
+        category: 'All',
+        feature: 'All',
+        gender: 'All'
+      },
       activeProductId: null,
       heroIndex: 0,
       cart: loadSavedCart()
@@ -1431,7 +1616,7 @@
       container.innerHTML = `
         <div class="product-page-topbar">
           <button type="button" class="back-store-btn" id="backToStoreBtn">← Back to Store</button>
-          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--text-muted);">${escapeHtml(prod.category || 'Jewelry')}</span>
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--text-muted);">${escapeHtml(prod.jewelryCategory)} • ${escapeHtml(prod.targetGender)}</span>
         </div>
 
         <div class="product-page-grid">
@@ -1445,9 +1630,16 @@
           </div>
 
           <div class="product-page-details">
-            ${prod.badge ? `<p class="section-eyebrow" style="color:var(--accent-soft);">${escapeHtml(prod.badge)}</p>` : `<p class="section-eyebrow">${escapeHtml(prod.category || 'Warda Piece')}</p>`}
+            <p class="section-eyebrow" style="color:var(--accent-soft);">${escapeHtml(prod.featureSection)}</p>
             <h1 class="font-serif" style="font-size:clamp(30px, 4vw, 44px); font-weight:400; line-height:1.1; margin-bottom:10px;">${escapeHtml(prod.title)}</h1>
-            <p style="font-size:18px; font-weight:500; margin-bottom:18px;">EGP ${Number(prod.price || 0).toLocaleString()}</p>
+            <p style="font-size:18px; font-weight:500; margin-bottom:14px;">EGP ${Number(prod.price || 0).toLocaleString()}</p>
+
+            <div class="spec-meta-list">
+              <span class="spec-pill">Category: ${escapeHtml(prod.jewelryCategory)}</span>
+              <span class="spec-pill">Section: ${escapeHtml(prod.featureSection)}</span>
+              <span class="spec-pill">Gender: ${escapeHtml(prod.targetGender)}</span>
+            </div>
+
             <p style="font-size:14px; color:var(--text-secondary); line-height:1.65; margin-bottom:26px;">${escapeHtml(prod.description || 'Handcrafted piece from Warda.')}</p>
 
             <div style="display:flex; flex-direction:column; gap:10px; max-width:380px;">
@@ -1498,35 +1690,26 @@
         }
 
         if (Array.isArray(data.products) && data.products.length > 0) {
-          state.products = data.products.map((p, idx) => {
-            const imgs = Array.isArray(p.images) && p.images.length
-              ? p.images
-              : [p.image || DEFAULT_PRODUCTS[idx % DEFAULT_PRODUCTS.length].images[0]];
-            return {
-              id: String(p.id || `prod-${idx + 1}`),
-              title: p.title || p.name || 'Warda Piece',
-              price: Number(p.price || p.basePrice || 0),
-              category: p.category || 'All',
-              badge: p.badge || '',
-              description: p.description || '',
-              paymobUrl: p.paymobUrl || p.paymobLink || '',
-              images: imgs
-            };
-          });
+          state.products = data.products.map((p, idx) => normalizeProduct(p, idx));
         }
       } catch (_) {
         // Keep defaults if catalog.json is not present yet
       }
 
-      renderHero();
-      renderProducts();
-      renderAdminProductList();
-      initRevealObserver();
-
+      renderAllViews();
       const routeId = getProductRouteIdFromHash();
       if (routeId) {
         openProductPage(routeId, false);
       }
+    }
+
+    function renderAllViews() {
+      renderHero();
+      renderSpotlightSections();
+      syncFilterChipStates();
+      renderAutoSortedProducts();
+      renderAdminProductList();
+      initRevealObserver();
     }
 
     function renderHero() {
@@ -1578,92 +1761,148 @@
       });
     }
 
-    function filterByCategory(category) {
+    function buildProductCardHtml(product, idx = 0) {
+      const swipeImages = (product.images || []).slice(0, 2);
+      const hasSecond = swipeImages.length > 1;
+      const safeId = escapeHtml(product.id);
+
+      return `
+        <article class="product-card reveal-item" style="transition-delay: ${Math.min(idx * 50, 260)}ms;">
+          <div class="product-media-wrap">
+            <span class="product-badge">${escapeHtml(product.featureSection)}</span>
+
+            <div class="product-swipe-track" data-swipe-track>
+              ${swipeImages
+                .map(
+                  (imgUrl, sIdx) => `
+                  <div class="product-slide" data-open-product="${safeId}">
+                    <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.title)} ${sIdx + 1}" loading="lazy" />
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+
+            <div class="product-quick-actions">
+              <button type="button" class="quick-btn" data-open-product="${safeId}">View Page</button>
+              <button type="button" class="quick-btn" data-add-cart="${safeId}">+ Bag</button>
+            </div>
+
+            ${
+              hasSecond
+                ? `<div class="swipe-dots" aria-hidden="true">
+                    <span class="swipe-dot active"></span>
+                    <span class="swipe-dot"></span>
+                  </div>`
+                : ''
+            }
+          </div>
+
+          <div class="product-meta-top">
+            <span>${escapeHtml(product.jewelryCategory)} • ${escapeHtml(product.targetGender)}</span>
+            ${hasSecond ? `<span>Swipe ↔</span>` : ''}
+          </div>
+
+          <h3 class="product-title" data-open-product="${safeId}">${escapeHtml(product.title)}</h3>
+
+          <div class="product-price-row">
+            <span class="product-price">EGP ${Number(product.price || 0).toLocaleString()}</span>
+            <button type="button" class="add-bag-inline" data-add-cart="${safeId}">Add to Bag</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSpotlightSections() {
+      const newArrivalsGrid = document.getElementById('newArrivalsGrid');
+      const bestSellerGrid = document.getElementById('bestSellerGrid');
+
+      const newItems = state.products.filter((p) => p.featureSection === 'New Arrivals').slice(0, 4);
+      const bestItems = state.products.filter((p) => p.featureSection === 'Best Seller').slice(0, 4);
+
+      if (newArrivalsGrid) {
+        const list = newItems.length ? newItems : state.products.slice(0, 4);
+        newArrivalsGrid.innerHTML = list.map((p, i) => buildProductCardHtml(p, i)).join('');
+      }
+
+      if (bestSellerGrid) {
+        const list = bestItems.length ? bestItems : state.products.slice(0, 4);
+        bestSellerGrid.innerHTML = list.map((p, i) => buildProductCardHtml(p, i)).join('');
+      }
+    }
+
+    function applyLinkedFilter(type, value) {
       showStorefrontView(true);
-      state.activeCategory = category || 'All';
-      document.querySelectorAll('.filter-chip').forEach((chip) => {
-        chip.classList.toggle('active', chip.dataset.cat === state.activeCategory);
-      });
-      document.getElementById('collectionHeading').textContent =
-        state.activeCategory === 'All' ? 'Featured Pieces' : `${state.activeCategory} Edit`;
-      renderProducts();
+      state.filters[type] = value || 'All';
+      syncFilterChipStates();
+      renderAutoSortedProducts();
       initRevealObserver();
     }
 
-    function getFilteredProducts() {
-      if (state.activeCategory === 'All') return state.products;
-      return state.products.filter(
-        (p) => (p.category || '').toLowerCase() === state.activeCategory.toLowerCase()
-      );
+    function resetLinkedFilters() {
+      showStorefrontView(true);
+      state.filters = { category: 'All', feature: 'All', gender: 'All' };
+      syncFilterChipStates();
+      renderAutoSortedProducts();
+      initRevealObserver();
     }
 
-    function renderProducts() {
+    function syncFilterChipStates() {
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        const t = chip.getAttribute('data-filter-type');
+        const v = chip.getAttribute('data-val');
+        chip.classList.toggle('active', state.filters[t] === v);
+      });
+
+      const headingEl = document.getElementById('collectionHeading');
+      if (headingEl) {
+        const parts = [];
+        if (state.filters.feature !== 'All') parts.push(state.filters.feature);
+        if (state.filters.gender !== 'All') parts.push(state.filters.gender);
+        if (state.filters.category !== 'All') parts.push(state.filters.category);
+        headingEl.textContent = parts.length ? parts.join(' — ') : 'All Pieces';
+      }
+    }
+
+    function getAutoSortedProducts() {
+      const featureOrder = { 'New Arrivals': 1, 'Best Seller': 2, 'Wedding Edit': 3 };
+      const categoryOrder = { 'Bracelets': 1, 'Necklaces': 2, 'Rings': 3 };
+      const genderOrder = { 'Women': 1, 'Men': 2, 'Unisex': 3 };
+
+      return state.products
+        .filter((p) => {
+          const matchCat = state.filters.category === 'All' || p.jewelryCategory === state.filters.category;
+          const matchFeat = state.filters.feature === 'All' || p.featureSection === state.filters.feature;
+          const matchGen =
+            state.filters.gender === 'All' ||
+            p.targetGender === state.filters.gender ||
+            p.targetGender === 'Unisex';
+          return matchCat && matchFeat && matchGen;
+        })
+        .sort((a, b) => {
+          const fDiff = (featureOrder[a.featureSection] || 9) - (featureOrder[b.featureSection] || 9);
+          if (fDiff !== 0) return fDiff;
+          const cDiff = (categoryOrder[a.jewelryCategory] || 9) - (categoryOrder[b.jewelryCategory] || 9);
+          if (cDiff !== 0) return cDiff;
+          return (genderOrder[a.targetGender] || 9) - (genderOrder[b.targetGender] || 9);
+        });
+    }
+
+    function renderAutoSortedProducts() {
       const grid = document.getElementById('productsGrid');
       const countLabel = document.getElementById('productsCountLabel');
-      const list = getFilteredProducts();
+      const list = getAutoSortedProducts();
 
       if (countLabel) {
         countLabel.textContent = `${list.length} ${list.length === 1 ? 'Piece' : 'Pieces'}`;
       }
 
       if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-muted); padding:24px 0;">No pieces found in this category yet.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-muted); padding:24px 0;">No pieces match this combination yet.</p>`;
         return;
       }
 
-      grid.innerHTML = list
-        .map((product, idx) => {
-          const swipeImages = (product.images || []).slice(0, 2);
-          const hasSecond = swipeImages.length > 1;
-          const safeId = escapeHtml(product.id);
-
-          return `
-            <article class="product-card reveal-item" style="transition-delay: ${Math.min(idx * 55, 280)}ms;">
-              <div class="product-media-wrap">
-                ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
-
-                <div class="product-swipe-track" data-swipe-track>
-                  ${swipeImages
-                    .map(
-                      (imgUrl, sIdx) => `
-                      <div class="product-slide" data-open-product="${safeId}">
-                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.title)} ${sIdx + 1}" loading="lazy" />
-                      </div>
-                    `
-                    )
-                    .join('')}
-                </div>
-
-                <div class="product-quick-actions">
-                  <button type="button" class="quick-btn" data-open-product="${safeId}">View Page</button>
-                  <button type="button" class="quick-btn" data-add-cart="${safeId}">+ Bag</button>
-                </div>
-
-                ${
-                  hasSecond
-                    ? `<div class="swipe-dots" aria-hidden="true">
-                        <span class="swipe-dot active"></span>
-                        <span class="swipe-dot"></span>
-                      </div>`
-                    : ''
-                }
-              </div>
-
-              <div class="product-meta-top">
-                <span>${escapeHtml(product.category || 'Jewelry')}</span>
-                ${hasSecond ? `<span>Swipe ↔</span>` : ''}
-              </div>
-
-              <h3 class="product-title" data-open-product="${safeId}">${escapeHtml(product.title)}</h3>
-
-              <div class="product-price-row">
-                <span class="product-price">EGP ${Number(product.price || 0).toLocaleString()}</span>
-                <button type="button" class="add-bag-inline" data-add-cart="${safeId}">Add to Bag</button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
+      grid.innerHTML = list.map((product, idx) => buildProductCardHtml(product, idx)).join('');
     }
 
     function syncSwipeDots(trackEl) {
@@ -1797,7 +2036,9 @@
       const matches = state.products.filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
-          (p.category || '').toLowerCase().includes(q) ||
+          (p.jewelryCategory || '').toLowerCase().includes(q) ||
+          (p.featureSection || '').toLowerCase().includes(q) ||
+          (p.targetGender || '').toLowerCase().includes(q) ||
           (p.description || '').toLowerCase().includes(q)
       );
 
@@ -1811,7 +2052,7 @@
                   <img src="${escapeHtml(p.images?.[0] || '')}" alt="${escapeHtml(p.title)}" style="width:44px; height:52px; object-fit:cover;" />
                   <div>
                     <div style="font-family:var(--font-serif); font-size:18px;">${escapeHtml(p.title)}</div>
-                    <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.category || '')}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.jewelryCategory)} • ${escapeHtml(p.featureSection)} • ${escapeHtml(p.targetGender)}</div>
                   </div>
                 </div>
                 <span style="font-size:13px; font-weight:500;">EGP ${Number(p.price || 0).toLocaleString()}</span>
@@ -1827,7 +2068,7 @@
       document.getElementById('mobileNavDrawer').classList.toggle('open', open);
     }
 
-    // Admin Access & GitHub Publishing
+    // Admin Access & GitHub Publishing (Add, Edit, Delete)
     let logoTapCount = 0;
     let logoTapTimer = null;
 
@@ -1919,83 +2160,203 @@
       return putRes.json();
     }
 
-    async function publishNewProduct() {
+    async function ghDeleteFileIfExists(cfg, path, message) {
+      if (!path || /^https?:/i.test(path)) return;
+      const cleanPath = path.replace(/^\.?\//, '');
+      const apiBase = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cleanPath}`;
+
+      const checkRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json'
+        }
+      });
+      if (!checkRes.ok) return;
+      const existing = await checkRes.json();
+      if (!existing.sha) return;
+
+      await fetch(apiBase, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message,
+          sha: existing.sha,
+          branch: cfg.branch
+        })
+      }).catch(() => {});
+    }
+
+    function startEditProduct(productId) {
+      const prod = state.products.find((p) => String(p.id) === String(productId));
+      if (!prod) return;
+
+      document.getElementById('editingProdId').value = prod.id;
+      document.getElementById('adminFormTitle').textContent = `Edit Product: ${prod.title}`;
+      document.getElementById('cancelEditProdBtn').style.display = 'inline-flex';
+      document.getElementById('publishProductBtn').textContent = 'Update & Publish Changes';
+
+      document.getElementById('newProdTitle').value = prod.title;
+      document.getElementById('newProdPrice').value = prod.price;
+      document.getElementById('newProdCategory').value = prod.jewelryCategory;
+      document.getElementById('newProdFeature').value = prod.featureSection;
+      document.getElementById('newProdGender').value = prod.targetGender;
+      document.getElementById('newProdPaymob').value = prod.paymobUrl || '';
+      document.getElementById('newProdDesc').value = prod.description || '';
+      document.getElementById('newProdImg1').value = '';
+      document.getElementById('newProdImg2').value = '';
+
+      document.getElementById('adminFormTitle').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      document.getElementById('editingProdId').value = '';
+      document.getElementById('adminFormTitle').textContent = 'Add New Product';
+      document.getElementById('cancelEditProdBtn').style.display = 'none';
+      document.getElementById('publishProductBtn').textContent = 'Save & Publish Product';
+
+      document.getElementById('newProdTitle').value = '';
+      document.getElementById('newProdPrice').value = '';
+      document.getElementById('newProdPaymob').value = '';
+      document.getElementById('newProdDesc').value = '';
+      document.getElementById('newProdImg1').value = '';
+      document.getElementById('newProdImg2').value = '';
+    }
+
+    async function saveOrUpdateProduct() {
       const cfg = JSON.parse(localStorage.getItem('warda_gh_config') || '{}');
       if (!cfg.owner || !cfg.repo || !cfg.token) {
         alert('Please save GitHub Owner, Repo, and Token first.');
         return;
       }
 
+      const editingId = document.getElementById('editingProdId').value.trim();
+      const existingProd = editingId
+        ? state.products.find((p) => String(p.id) === String(editingId))
+        : null;
+
       const title = document.getElementById('newProdTitle').value.trim();
       const price = Number(document.getElementById('newProdPrice').value || 0);
-      const category = document.getElementById('newProdCat').value;
-      const badge = document.getElementById('newProdBadge').value.trim();
+      const jewelryCategory = document.getElementById('newProdCategory').value;
+      const featureSection = document.getElementById('newProdFeature').value;
+      const targetGender = document.getElementById('newProdGender').value;
       const paymobUrl = document.getElementById('newProdPaymob').value.trim();
       const description = document.getElementById('newProdDesc').value.trim();
       const file1 = document.getElementById('newProdImg1').files[0];
       const file2 = document.getElementById('newProdImg2').files[0];
 
-      if (!title || !price || !file1) {
+      if (!title || !price || (!file1 && !existingProd)) {
         alert('Please enter product title, price, and at least Image 1.');
         return;
       }
 
       const btn = document.getElementById('publishProductBtn');
       btn.disabled = true;
-      btn.textContent = 'Publishing...';
+      btn.textContent = existingId ? 'Updating...' : 'Publishing...';
 
       try {
         const stamp = Date.now();
-        const uploadedImages = [];
-        const selectedFiles = [file1, file2].filter(Boolean);
+        let finalImages = existingProd ? [...(existingProd.images || [])] : [];
 
-        for (let i = 0; i < selectedFiles.length; i++) {
-          const f = selectedFiles[i];
-          const safeName = `${stamp}-${i + 1}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const imgPath = `images/${safeName}`;
-          const b64 = await fileToBase64(f);
-          await ghPutFile(cfg, imgPath, b64, `Upload image ${i + 1} for ${title}`);
-          uploadedImages.push(imgPath);
+        if (file1) {
+          const safe1 = `${stamp}-1-${file1.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const path1 = `images/${safe1}`;
+          await ghPutFile(cfg, path1, await fileToBase64(file1), `Upload image 1 for ${title}`);
+          finalImages[0] = path1;
         }
 
-        const newProduct = {
-          id: `prod-${stamp}`,
+        if (file2) {
+          const safe2 = `${stamp}-2-${file2.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const path2 = `images/${safe2}`;
+          await ghPutFile(cfg, path2, await fileToBase64(file2), `Upload image 2 for ${title}`);
+          finalImages[1] = path2;
+        }
+
+        finalImages = finalImages.filter(Boolean);
+
+        const productRecord = {
+          id: existingProd ? existingProd.id : `prod-${stamp}`,
           title,
           price,
-          category,
-          badge,
+          jewelryCategory,
+          featureSection,
+          targetGender,
           paymobUrl,
           description,
-          images: uploadedImages
+          images: finalImages
         };
 
-        const updatedProducts = [newProduct, ...state.products];
+        const updatedProducts = existingProd
+          ? state.products.map((p) => (String(p.id) === String(existingProd.id) ? productRecord : p))
+          : [productRecord, ...state.products];
+
         const catalogPayload = {
           heroBanners: state.banners,
           products: updatedProducts
         };
         const catalogB64 = btoa(unescape(encodeURIComponent(JSON.stringify(catalogPayload, null, 2))));
-        await ghPutFile(cfg, 'catalog.json', catalogB64, `Add product: ${title}`);
+        await ghPutFile(
+          cfg,
+          'catalog.json',
+          catalogB64,
+          existingProd ? `Update product: ${title}` : `Add product: ${title}`
+        );
 
         state.products = updatedProducts;
-        renderProducts();
-        renderAdminProductList();
-        initRevealObserver();
+        resetProductForm();
+        renderAllViews();
 
-        document.getElementById('newProdTitle').value = '';
-        document.getElementById('newProdPrice').value = '';
-        document.getElementById('newProdBadge').value = '';
-        document.getElementById('newProdPaymob').value = '';
-        document.getElementById('newProdDesc').value = '';
-        document.getElementById('newProdImg1').value = '';
-        document.getElementById('newProdImg2').value = '';
-
-        alert('تم الاضافة بنجاح');
+        alert(existingProd ? 'تم تعديل المنتج بنجاح' : 'تم الاضافة بنجاح');
       } catch (err) {
         alert(`خطأ أثناء النشر: ${err.message}`);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save & Publish Product';
+        btn.textContent = document.getElementById('editingProdId').value
+          ? 'Update & Publish Changes'
+          : 'Save & Publish Product';
+      }
+    }
+
+    async function deleteProduct(productId) {
+      const prod = state.products.find((p) => String(p.id) === String(productId));
+      if (!prod) return;
+
+      const confirmed = confirm(`هل أنت متأكد من حذف المنتج "${prod.title}"؟`);
+      if (!confirmed) return;
+
+      const cfg = JSON.parse(localStorage.getItem('warda_gh_config') || '{}');
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        alert('Please save GitHub Owner, Repo, and Token first.');
+        return;
+      }
+
+      try {
+        const updatedProducts = state.products.filter((p) => String(p.id) !== String(productId));
+        const catalogPayload = {
+          heroBanners: state.banners,
+          products: updatedProducts
+        };
+        const catalogB64 = btoa(unescape(encodeURIComponent(JSON.stringify(catalogPayload, null, 2))));
+        await ghPutFile(cfg, 'catalog.json', catalogB64, `Delete product: ${prod.title}`);
+
+        for (const imgPath of prod.images || []) {
+          await ghDeleteFileIfExists(cfg, imgPath, `Delete image for ${prod.title}`);
+        }
+
+        state.products = updatedProducts;
+        if (String(state.activeProductId) === String(productId)) {
+          showStorefrontView(true);
+        }
+        if (String(document.getElementById('editingProdId').value) === String(productId)) {
+          resetProductForm();
+        }
+        renderAllViews();
+        alert('تم حذف المنتج بنجاح');
+      } catch (err) {
+        alert(`خطأ أثناء الحذف: ${err.message}`);
       }
     }
 
@@ -2005,13 +2366,17 @@
       listEl.innerHTML = state.products
         .map(
           (p) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid var(--border-light);">
+          <div class="admin-prod-row">
             <div style="display:flex; align-items:center; gap:10px;">
-              <img src="${escapeHtml(p.images?.[0] || '')}" alt="" style="width:40px; height:48px; object-fit:cover;" />
+              <img src="${escapeHtml(p.images?.[0] || '')}" alt="" style="width:42px; height:50px; object-fit:cover;" />
               <div>
                 <div style="font-size:14px; font-weight:500;">${escapeHtml(p.title)}</div>
-                <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.category)} • EGP ${Number(p.price || 0).toLocaleString()}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.jewelryCategory)} • ${escapeHtml(p.featureSection)} • ${escapeHtml(p.targetGender)} • EGP ${Number(p.price || 0).toLocaleString()}</div>
               </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-outline" style="padding:6px 12px; font-size:10px;" data-edit-prod="${escapeHtml(p.id)}">Edit</button>
+              <button type="button" class="btn-outline" style="padding:6px 12px; font-size:10px; border-color:rgba(160,30,30,0.35); color:#8b1e1e;" data-delete-prod="${escapeHtml(p.id)}">Delete</button>
             </div>
           </div>
         `
@@ -2048,17 +2413,26 @@
           return;
         }
 
-        const filterCatEl = e.target.closest('[data-filter-cat]');
-        if (filterCatEl) {
-          const cat = filterCatEl.getAttribute('data-filter-cat');
+        const jumpFeatEl = e.target.closest('[data-jump-feature]');
+        if (jumpFeatEl) {
+          const featVal = jumpFeatEl.getAttribute('data-jump-feature') || 'All';
           toggleMobileMenu(false);
-          filterByCategory(cat);
+          applyLinkedFilter('feature', featVal);
+          return;
+        }
+
+        const genderCardEl = e.target.closest('[data-select-gender]');
+        if (genderCardEl) {
+          const genVal = genderCardEl.getAttribute('data-select-gender') || 'All';
+          applyLinkedFilter('gender', genVal);
           return;
         }
 
         const chipEl = e.target.closest('.filter-chip');
         if (chipEl) {
-          filterByCategory(chipEl.getAttribute('data-cat') || 'All');
+          const fType = chipEl.getAttribute('data-filter-type');
+          const fVal = chipEl.getAttribute('data-val') || 'All';
+          if (fType) applyLinkedFilter(fType, fVal);
           return;
         }
 
@@ -2076,6 +2450,18 @@
           return;
         }
 
+        const editBtn = e.target.closest('[data-edit-prod]');
+        if (editBtn) {
+          startEditProduct(editBtn.getAttribute('data-edit-prod'));
+          return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-prod]');
+        if (deleteBtn) {
+          deleteProduct(deleteBtn.getAttribute('data-delete-prod'));
+          return;
+        }
+
         if (e.target.closest('#backToStoreBtn')) {
           showStorefrontView(true);
         }
@@ -2089,6 +2475,8 @@
         },
         true
       );
+
+      document.getElementById('resetFiltersBtn')?.addEventListener('click', resetLinkedFilters);
 
       document.getElementById('brandLogoBtn')?.addEventListener('click', (e) => {
         logoTapCount += 1;
@@ -2137,7 +2525,8 @@
       document.getElementById('closeAdminBtn')?.addEventListener('click', closeAdminPanel);
       document.getElementById('unlockAdminBtn')?.addEventListener('click', unlockAdmin);
       document.getElementById('saveGhBtn')?.addEventListener('click', saveGitHubConfig);
-      document.getElementById('publishProductBtn')?.addEventListener('click', publishNewProduct);
+      document.getElementById('publishProductBtn')?.addEventListener('click', saveOrUpdateProduct);
+      document.getElementById('cancelEditProdBtn')?.addEventListener('click', resetProductForm);
 
       window.addEventListener('hashchange', () => {
         if (window.location.hash === '#admin') {
@@ -2160,9 +2549,7 @@
         openAdminPanel();
       }
       updateCartBadge();
-      renderHero();
-      renderProducts();
-      initRevealObserver();
+      renderAllViews();
       loadCatalogFromRepo();
 
       setInterval(() => {
