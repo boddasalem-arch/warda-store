@@ -78,6 +78,20 @@
         "images/products/1796522824220/img-2-1796522827432.jpg",
         "images/products/1796522824220/img-3-1796522832321.jpg"
       ]
+    },
+    {
+      "id": 1796524634969,
+      "title": "Leopard Print Snake Chain",
+      "category": "Necklaces",
+      "type": "New Arrivals",
+      "gender": "Women",
+      "price": 850,
+      "desc": "Versatile Styling: Wear it on its own as a statement centerpiece, or layer it with other delicate chains for a trendy stacked look.\n\nDurable Quality: Crafted from high-quality materials designed to maintain their brilliant shine and resist everyday wear.",
+      "paymobLink": "",
+      "variants": [],
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=75&w=600"
+      ]
     }
   ]
 }
