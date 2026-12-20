@@ -25,8 +25,8 @@
       "jewelryCategory": "Necklaces",
       "featureSection": "New Arrivals",
       "targetGender": "Unisex",
-      "paymobUrl": "",
       "description": "Custom Eyes Engraving: Slim rectangular bar with crisp, detailed eyes for a personal, sentimental finish.\n\nDelicate Chain: Lightweight silver-tone links that sit comfortably on the collarbone and layer easily with other necklaces.\n\nUnderstated Silhouette: Softer and more refined than a chunky curb bracelet, ideal for daily outfits.\n\nGift-Ready: A thoughtful choice for couples, anniversaries, birthdays, or matching sets",
+      "paymobUrl": "",
       "images": [
         "images/1797783466802-1-WhatsApp_Image_2026-12-20_at_6.12.13_PM.jpeg",
         "images/1797783466802-2-WhatsApp_Image_2026-12-20_at_6.12.14_PM.jpeg",
@@ -40,8 +40,8 @@
       "jewelryCategory": "Bracelets",
       "featureSection": "New Arrivals",
       "targetGender": "Men",
-      "paymobUrl": "",
       "description": "Custom Engraving: Fine-detail engraved eyes on a clean rectangular plate for a distinctive, sentimental look.\n\nClassic Curb Chain: Interlocking silver-tone links that offer weight, durability, and a versatile everyday silhouette.\n\nEveryday Wear: Easy to style solo as a statement piece or stacked with a watch and other bracelets.\n\nGift-Ready: A thoughtful choice for anniversaries, birthdays, couples, or keepsake gifts.",
+      "paymobUrl": "",
       "images": [
         "images/1797782873002-1-Gemini_Generated_Image_c38c3b3d5433475e.jpeg",
         "images/1797782873002-2-Gemini_Generated_Image_trp7qjtrp7qjtrp7.jpeg",
@@ -62,20 +62,6 @@
       "images": [
         "images/products/1796524967893/img-1-1796524967894.jpg",
         "images/products/1796524967893/img-2-1796524970433.jpg"
-      ]
-    },
-    {
-      "id": "1796525976530",
-      "title": "Emerald Asymmetric Chain Bracelet",
-      "price": 1350,
-      "jewelryCategory": "Bracelets",
-      "featureSection": "New Arrivals",
-      "targetGender": "Women",
-      "description": "",
-      "paymobUrl": "",
-      "images": [
-        "images/products/1796525976530/img-1-1796525976530.jpg",
-        "images/products/1796525976530/img-2-1796525978881.jpg"
       ]
     }
   ]
