@@ -1,9 +1,5 @@
 {
-  "stats": {
-    "customers": "10,000+",
-    "reviews": "5,000+"
-  },
-  "banners": [
+  "heroBanners": [
     {
       "image": "images/banners/banner-1796183944178-1.jpg",
       "title": "Timeless Craftsmanship",
@@ -17,108 +13,72 @@
   ],
   "products": [
     {
-      "id": 1796183360738,
+      "id": "1796183360738",
       "title": "Eyes Necklace",
-      "category": "Necklaces",
-      "type": "Best Seller",
-      "gender": "Unisex",
       "price": 600,
-      "desc": "Meaningful Gift Choice: An unforgettable keepsake for anniversaries, birthdays, couples, or close friends\n\nVersatile Styling: Looks great worn solo as an everyday staple or layered with other chains for a modern stacked look",
-      "paymobLink": "",
-      "variants": [
-        {
-          "name": "stainless steel",
-          "price": 600,
-          "paymobLink": ""
-        },
-        {
-          "name": "platinum",
-          "price": 795,
-          "paymobLink": ""
-        },
-        {
-          "name": "silver 925",
-          "price": 2200,
-          "paymobLink": ""
-        }
-      ],
+      "jewelryCategory": "Necklaces",
+      "featureSection": "New Arrivals",
+      "targetGender": "Unisex",
+      "description": "",
+      "paymobUrl": "",
       "images": [
         "images/products/1796183360738/img-1-1796523308099.jpg",
         "images/products/1796183360738/img-2-1796523310484.jpg"
       ]
     },
     {
-      "id": 1796522824220,
+      "id": "1796522824220",
       "title": "Eyes Braclet",
-      "category": "Bracelets",
-      "type": "Best Seller",
-      "gender": "Men",
       "price": 550,
-      "desc": "Unforgettable Gift: A meaningful keepsake for anniversaries, birthdays, couples, or close friends\n\nEffortless Styling: Looks great worn solo as a statement piece or stacked alongside watches and other bracelets",
-      "paymobLink": "",
-      "variants": [
-        {
-          "name": "stainless steel",
-          "price": 550,
-          "paymobLink": ""
-        },
-        {
-          "name": "platinum",
-          "price": 715,
-          "paymobLink": ""
-        },
-        {
-          "name": "silver 925",
-          "price": 2350,
-          "paymobLink": ""
-        }
-      ],
+      "jewelryCategory": "Bracelets",
+      "featureSection": "Best Seller",
+      "targetGender": "Men",
+      "paymobUrl": "",
+      "description": "Custom Engraving: Fine-detail engraved eyes on a clean rectangular plate for a distinctive, sentimental look.\n\nClassic Curb Chain: Interlocking silver-tone links that offer weight, durability, and a versatile everyday silhouette.\n\nEveryday Wear: Easy to style solo as a statement piece or stacked with a watch and other bracelets.\n\nGift-Ready: A thoughtful choice for anniversaries, birthdays, couples, or keepsake gifts.",
       "images": [
-        "images/products/1796522824220/img-1-1796522824220.jpg",
-        "images/products/1796522824220/img-2-1796522827432.jpg",
-        "images/products/1796522824220/img-3-1796522832321.jpg"
+        "images/1797782386714-1-Gemini_Generated_Image_byvfdhbyvfdhbyvf.jpeg",
+        "images/1797782386714-2-Gemini_Generated_Image_c38c3b3d5433475e.jpeg",
+        "images/1797782386714-3-Gemini_Generated_Image_ae1d74283dfb40dd.jpeg",
+        "images/1797782386714-4-Gemini_Generated_Image_ab8b1cde07c9d7cb.jpeg"
       ]
     },
     {
-      "id": 1796524634969,
+      "id": "1796524634969",
       "title": "Leopard Print Snake Chain",
-      "category": "Necklaces",
-      "type": "New Arrivals",
-      "gender": "Women",
       "price": 853,
-      "desc": "Versatile Styling: Wear it on its own as a statement centerpiece, or layer it with other delicate chains for a trendy stacked look.\n\nDurable Quality: Crafted from high-quality materials designed to maintain their brilliant shine and resist everyday wear.",
-      "paymobLink": "",
-      "variants": [],
+      "jewelryCategory": "Necklaces",
+      "featureSection": "New Arrivals",
+      "targetGender": "Women",
+      "description": "",
+      "paymobUrl": "",
       "images": [
         "images/products/1796524634969/img-1-1796524708446.jpg",
         "images/products/1796524634969/img-2-1796524711673.jpg"
       ]
     },
     {
-      "id": 1796524967893,
+      "id": "1796524967893",
       "title": "Leopard Print Snake Chain",
-      "category": "Necklaces",
-      "type": "New Arrivals",
-      "gender": "Men",
       "price": 853,
-      "desc": "Modern Snake Design: Features a smooth, flexible snake chain profile that sits comfortably against the skin",
-      "paymobLink": "",
-      "variants": [],
+      "jewelryCategory": "Necklaces",
+      "featureSection": "New Arrivals",
+      "targetGender": "Men",
+      "description": "",
+      "paymobUrl": "",
       "images": [
         "images/products/1796524967893/img-1-1796524967894.jpg",
         "images/products/1796524967893/img-2-1796524970433.jpg"
       ]
     },
     {
-      "id": 1796525976530,
+      "id": "1796525976530",
       "title": "Emerald Asymmetric Chain Bracelet",
-      "category": "Bracelets",
-      "type": "Best Seller",
-      "gender": "Women",
       "price": 1350,
-      "desc": "Emerald-Cut Centerpiece: Features a deep green rectangular stone that catches the light with classic, royal appeal\n\nAsymmetric Chain Design: Blends a chunky curb chain on one side with sleek double-layered chains on the other for a contemporary silhouette",
-      "paymobLink": "",
-      "variants": [],
+      "jewelryCategory": "Bracelets",
+      "featureSection": "New Arrivals",
+      "targetGender": "Women",
+      "description": "",
+      "paymobUrl": "",
       "images": [
         "images/products/1796525976530/img-1-1796525976530.jpg",
         "images/products/1796525976530/img-2-1796525978881.jpg"
