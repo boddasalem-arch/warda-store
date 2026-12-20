@@ -2942,6 +2942,11 @@
     }
 
     async function saveOrUpdateProduct() {
+      const existingId =
+    (typeof editingProductId !== 'undefined' && editingProductId ? String(editingProductId).trim() : '') ||
+    document.getElementById('editingProductId')?.value?.trim() ||
+    document.getElementById('editProductId')?.value?.trim() ||
+    '';
       const cfg = JSON.parse(localStorage.getItem('warda_gh_config') || '{}');
       if (!cfg.owner || !cfg.repo || !cfg.token) {
         alert('Please save GitHub Owner, Repo, and Token first.');
